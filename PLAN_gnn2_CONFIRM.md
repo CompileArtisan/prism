@@ -70,3 +70,29 @@ Each writes `results_gnn2_confirm/confirm_<stage>_eval.jsonl` and computes the f
 - The `cnn_feat` weights are post-hoc retrains (the study's confirmatory CNN weights were lost).
 - `rmbench_gnn2.py` changed after the dev run only by additions (the `cnn_refine_l` arm, `REFINERS`, seed-aware executor, test transmitters, checks, families); the dev-run version had sha256 `85d4e673feb39bbb` (commit `79abd24`).
 - Technical failures (out of memory, time limit) are fixed and logged in `run_log.json`; a rerun after a technical failure is not a forking path as long as no test result was read.
+
+---
+
+## 8. Results (added after the runs, 2026-12-10; nothing in sections 1-7 was changed)
+
+Runs: `compileartisan/rmbench-gnn2-confirm` (stage `primary`, 10:22-16:41 UTC) and `compileartisan/rmbench-gnn2-full` (stage `full`, 11:20-15:44 UTC), Tesla T4, 10.8 GPU h together. Every arm trained the full 8 000 steps (no time limit reached, `notes` empty). All three `cnn_feat` weight files matched the manifest. Checks: hidden-pixel changes at most 5.3e-5 dB for every trained arm (limit 1e-4); `rgnn_cnn` with shuffled labels 12.72 dB vs 1.25 dB with true labels. All passed, so the test maps were scored. Files: `results_gnn2_confirm/` (`confirm_<stage>_eval.jsonl` = 99 maps x 2 transmitters x 3 densities x 3 draws per predictor; contrasts, RMSE tables, secondary metrics, model info, training histories, run logs).
+
+**Mean RMSE (dB), 99 test maps, mean over 3 seeds:**
+
+| Arm | Params | 0.5% | 2% | 5% |
+|---|---|---|---|---|
+| `idw` | - | 3.646 | 2.665 | 2.263 |
+| `rk_side` | - | 2.927 | 2.419 | 2.169 |
+| `rgnn_xmap` | 14 089 | 2.648 | 2.129 | 1.918 |
+| `rgnn_full` | 108 865 | 1.779 | 1.437 | 1.296 |
+| `cnn_feat` | 10.9 M | 1.715 | 1.425 | 1.326 |
+| `cnn_idw` | - | 1.867 | 1.609 | 1.495 |
+| `cnn_refine` | 122 105 + CNN | 1.589 | 1.270 | 1.152 |
+| `rgnn_cnn` | 108 865 + CNN | 1.538 | 1.229 | 1.107 |
+| `cnn_refine_l` | 1 930 721 + CNN | **1.459** | **1.105** | **0.962** |
+
+**Primary decision: NOT POSITIVE.** `rgnn_cnn` wins against `cnn_feat` (+10.6 / +13.9 / +16.7%), `cnn_idw` (+18.2 / +24.2 / +26.5%) and `cnn_refine` (+3.6 / +3.6 / +4.3%, better on 86-89% of maps), all p_holm < 1e-5, but it is **significantly worse than the large CNN refiner** `cnn_refine_l` at every density (-5.3 / -11.1 / -14.8%, CI -6.1 to -4.4 / -12.3 to -9.9 / -16.2 to -13.4; worse on 93-98% of maps). The rule requires a win against all four comparators, so the result is not positive. Read as section 4 says: learning a correction of the CNN helps a lot, but a large enough CNN does it better than the graph; this is not a GNN-specific result. The dev-run advantage over the size-matched refiner (7-8.5%) shrank to 3.6-4.3% on the test maps.
+
+**Secondary decision: `rgnn_full` is non-inferior to `cnn_feat`, does not beat it.** -3.2% (CI -4.1 to -2.3, significantly worse) / -0.4% (CI -1.1 to +0.4, equivalent) / +2.7% (CI +2.0 to +3.5, a win) at 0.5% / 2% / 5%; CI lower bound > -5% at 3 of 3 densities. Against `rgnn_xmap`: +33.2 / +32.6 / +32.3%, better on every map. A whole-map GNN with 1% of the CNN's parameters matches it on held-out maps; this is the confirmed GNN result of this round.
+
+**Other observations (descriptive).** IDW of the CNN's label errors hurts much more on the test maps than on val (-9.6 to -13.8% vs -1.9 to -3.3%). `cnn_refine_l` trained in 21 min per seed against 76 min for `rgnn_cnn`. Training-seed spread of the mean RMSE is small (`rgnn_cnn` 1.275 / 1.281 / 1.317 dB, `cnn_refine_l` 1.185 / 1.161 / 1.181 dB, means over all cells), far below the gaps above.

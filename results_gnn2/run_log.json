@@ -1,0 +1,37 @@
+{
+ "started_utc": "2026-12-09 19:56:29",
+ "notes": [],
+ "cnn_feat_source": "cnn_weights_backup.zip (post-hoc retrain), manifest match: True",
+ "decision": {
+  "Q1_fix": {
+   "pass_": true,
+   "n_dens": 3
+  },
+  "Q2_vs_cnn": {
+   "noninferior": true,
+   "beats": false,
+   "n_dens": 3
+  },
+  "Q3_refine": {
+   "pass_": true,
+   "per": {
+    "cnn_feat": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3
+    },
+    "cnn_idw": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3
+    },
+    "cnn_refine": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-09 22:55:53"
+}

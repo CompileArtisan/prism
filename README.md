@@ -19,9 +19,12 @@ The work ran in eight stages plus two partial runs, followed by three explorator
 | **Round 8** (exploratory) | `rmbench_r7.ipynb` section 11 + `rmbench_r8.py` | Same cities and rasters | Label-centric, obstruction-aware attention interpolator (`rattn`): messages go from the K nearest *labelled* points to each query instead of through a graph over every grid cell |
 | **Dense indoor run** (2026-10-21) | `dense_indoor_radiomap.ipynb` (+ `run_indoor_dense.py`) | Wall simulator (12 layouts x 6 transmitters, 1000 points each) and DeepMIMO `i1_2p5` (24 tx), `i2_28b` (1 tx), `i3_60` (2 tx) | Brief's dense setting (200+ labels): do GCN / GAT beat IDW and kriging at 50 / 100 / 200 / 300 labels on indoor layouts, with one common coverage metric (`bacc_q25`) |
 | **RadioMapSeer cross-map study** (plan frozen, sha256 `7af0fc51771d6ac9`; dev stage 2026-10-25/29; **confirmatory run done**) | `rmbench_rms.ipynb` (+ `rmbench_rms.py`, written by the notebook; `PLAN_radiomapseer_DRAFT.md`, `PLAN_radiomapseer_ADDENDUM_2026-10-27.md`, `KAGGLE_RUNBOOK_rms.md`, `kaggle_sync.py`) | RadioMapSeer DPM simulations: 701 building maps x 80 transmitters, 256x256 px at 1 m; 501 / 100 / 99 train / val / test maps (RadioUNet loader) | Do graph models trained **across many maps** beat `rk_side` on held-out maps at 0.5% / 2% / 5% label density? 30 contrasts in 6 families (24 in 5 in the original draft). **Result: the pre-declared positive GNN result is YES** (`rgnn_xmap` +9.6 / +12.0 / +11.4% vs `rk_side`), but plain CNNs beat the GNNs by 36-70% |
+| **GNN v2 on RadioMapSeer** (dev 2026-12-09; plan frozen, sha256 `a2b3abe93fa21218`; **confirmatory run done 2026-12-10**) | `rmbench_gnn2.ipynb`, `rmbench_gnn2_confirm.ipynb`, `rmbench_gnn2_full.ipynb` (+ `rmbench_gnn2.py`, `PLAN_gnn2_DEV.md`, `PLAN_gnn2_CONFIRM.md`, `make_gnn2_notebooks.py`) | Same RadioMapSeer data and training pool; 88 val maps (not the checkpoint maps), one new transmitter per map | Why do the GNNs lose to the CNN? Whole-map GNN with label attention and a coarse path (`rgnn_full`), and a GNN refiner on top of `cnn_feat` (`rgnn_cnn`) against a training-free and a learned CNN control. Dev (88 val maps): the GNN refiner beat the CNN and both controls. **Confirmatory (99 test maps, 3 seeds): positive result NO** (a 1.9 M-parameter CNN refiner beats the GNN refiner by 5-15%); the whole-map GNN is non-inferior to the CNN with 1% of its parameters |
 | **UJI extension runs** (partial)             | `run_ext.py`                                             | UJIIndoorLoc, 15 / 30 / 60 labels, random and blocked, leave-one-building-out transfer                               | Real indoor cross-layout evidence for the M3 timeline. **Incomplete**: see the UJI section                                                                                                                                |
 
-## Current interpretation (updated 2026-10-30)
+## Current interpretation (updated 2026-12-10)
+
+**Update 2026-12-10 (GNN v2, confirmatory run done): a whole-map GNN now matches the CNN on held-out RadioMapSeer maps, but a GNN refiner does not beat a large CNN refiner (the pre-declared positive result is NO).** The study's GNNs saw about 20 px around each pixel (64x64 tiles, small radius). `rgnn_full` (whole-map graph, attention to the 8 nearest labels at any distance with line-of-sight edge features, coarse 8x8-cell path; 109 k parameters) is 32-33% better than `rgnn_xmap` on the 99 test maps and non-inferior to `cnn_feat` (10.9 M parameters): -3.2% / -0.4% / +2.7% at 0.5% / 2% / 5% labels. The primary test, `rgnn_cnn` (the same GNN refining `cnn_feat`), beats `cnn_feat` by 10.6-16.7%, a training-free correction by 18-26% and a same-size U-Net refiner by 3.6-4.3%, but a large U-Net refiner (1.9 M parameters) beats it by 5.3 / 11.1 / 14.8%. So learning a correction of the CNN helps, and a bigger CNN does it best. Frozen plan `PLAN_gnn2_CONFIRM.md` (record sha256 `a2b3abe93fa21218`, committed before the run); see [GNN v2 on RadioMapSeer](#gnn-v2-on-radiomapseer-dev-2026-12-09-confirmatory-2026-12-10).
 
 **Bottom line: there is still no positive GNN result on real or ray-traced city data (the pre-declared positive GNN result of the city study is NO). The one positive result is simulated: on the RadioMapSeer cross-map study the pre-declared positive GNN result is YES (graph models trained across 501 maps beat `rk_side` by 9.6-12.0% on 99 held-out test maps), but plain CNNs beat the same GNNs by 36-70% there. See the RadioMapSeer paragraph below.** On the 10 frozen confirmation cities, neither a GCN nor a GAT with the five map features beats regression-kriging on the same features (`rk_side`) at any density; the GCN is significantly worse at 100 and 300 labels and the GAT at 100 labels. GNNs that see only geometry lose to IDW by 8-19% in every cell, significantly. What is positive and robust is the **side information**, not the learned interpolator: the five map features give a 15-28% RMSE reduction to the GNNs and about 15-22% to a plain ridge + IDW model over IDW. Topology (kNN vs Delaunay) and architecture (GCN vs GAT) make no detectable difference.
 
@@ -86,6 +89,10 @@ Use the saved raw outputs to verify every number before quoting it. Some long ta
 
 32. **RadioMapSeer, sensitivity (blocked region): the `rgnn_xmap` result survives, the `gnn_kim` result does not.** With the test pixels forming one contiguous region, `rgnn_xmap` still beats `rk_side` by 6.9% / 7.1% / 7.9% (3 of 3 densities, CIs above 5.7%), while `gnn_kim` is significantly worse than `rk_side` at all three densities (-34.7% / -27.1% / -24.1%; it was +0.7 / +10.8 / +10.4% on the random split). The Kim LOS/NLOS edge rule helps at every density here (+2.3 to +2.9%). The CNNs stay far ahead (GNNs 17-105% worse). The CNN rows are post hoc (retrained weights; the confirmatory CNN weights were lost); the GNN and classical rows use the confirmatory models. Retraining three times (original, session 2, session 4) gave checkpoint val RMSEs that agree within 0.05 dB (`radiounet` 1.568-1.631, `cnn_feat` 1.419-1.509). The sensitivity cell printed `Mean of empty slice` warnings that were not investigated.
 
+33. **GNN v2 on RadioMapSeer (exploratory, 2026-12-09; 88 val maps, one seed): a graph refiner on top of the CNN beats it, and a whole-map GNN matches it.** Pre-written rules (`PLAN_gnn2_DEV.md`): Q1 (receptive-field fix helps) passes, `rgnn_full` vs `rgnn_xmap` +34.3 / +33.3 / +33.0%; Q2 (GNN alone vs CNN) non-inferior but not better, `rgnn_full` vs `cnn_feat` -2.7 / -0.9 / +1.6%; Q3 (graph refiner beats the CNN and both controls) passes, `rgnn_cnn` vs `cnn_feat` +11.2 / +13.7 / +16.4%, vs `cnn_idw` +12.8 / +16.5 / +18.1%, vs `cnn_refine` +6.8 / +7.3 / +8.5% (all p_holm < 0.001, CI lower bounds >= 5.7%). IDW of the CNN's label errors makes the CNN worse (-1.9 to -3.3%), so the gain is not plain residual interpolation. Limits: val maps (tuned on by the study's arms), one seed, `cnn_feat` is a retrain, the learned control is small (122 k parameters), the leak test ran on synthetic maps only. Not a confirmatory result.
+
+34. **GNN v2, confirmatory run (99 test maps, 3 seeds, plan frozen before the run): the pre-declared positive result is NO; the whole-map GNN is non-inferior to the CNN.** `rgnn_cnn` beats `cnn_feat` (+10.6 / +13.9 / +16.7%), `cnn_idw` (+18.2 / +24.2 / +26.5%) and the same-size `cnn_refine` (+3.6 / +3.6 / +4.3%), but the large `cnn_refine_l` (1.9 M parameters) beats it at every density (-5.3 / -11.1 / -14.8%, worse on 93-98% of maps); test RMSE 1.538 / 1.229 / 1.107 dB vs 1.459 / 1.105 / 0.962. Secondary: `rgnn_full` vs `cnn_feat` -3.2 / -0.4 / +2.7% (non-inferior at the 5% margin at all densities; a win only at 5%), +32-33% vs `rgnn_xmap`. Both leak checks passed on real maps. Supersedes the dev-stage reading of item 33 for `rgnn_cnn`.
+
 Absolute differences are small compared with the noise of the targets, so always read percentages next to dB values. See [Limitations](#limitations).
 
 ![KGNN vs IDW across datasets and rounds](figures/fig1_kgnn_vs_idw_replication.png)
@@ -127,6 +134,8 @@ Absolute differences are small compared with the noise of the targets, so always
 | A RadioUNet-style CNN is a strong cross-map baseline here | **Yes (confirmatory).** `radiounet` 1.954 / 1.529 / 1.417 dB and `cnn_feat` 1.730 / 1.439 / 1.345 dB at 0.5% / 2% / 5% labels, about 39-41% below `rk_side` (`cnn_feat`, ratio of means) |
 | The GNNs are non-inferior (5% margin) to a RadioUNet-style CNN on RadioMapSeer | **No.** All 12 tests fail: the GNNs are 36-49% worse than `radiounet` (descriptive family) and 44-70% worse than `cnn_feat` (inferential family `deep_feat`) |
 | The GNN advantage over `rk_side` holds when the held-out pixels form a contiguous region (blocked sensitivity) | **`rgnn_xmap`: yes** (+6.9% / +7.1% / +7.9%, CIs above 5.7%). **`gnn_kim`: no** (-34.7% / -27.1% / -24.1%, significantly worse at all densities). Sensitivity run, not one of the 30 tests; CNN rows post hoc |
+| A whole-map GNN with label attention closes the gap to the CNN on RadioMapSeer (`rgnn_full`) | **Yes, non-inferior (confirmatory secondary, 99 test maps, 3 seeds):** -3.2 / -0.4 / +2.7% vs `cnn_feat` with 1% of its parameters; +32-33% vs `rgnn_xmap`. Not better than the CNN (a win at 1 of 3 densities) |
+| A GNN refiner improves the CNN beyond a training-free and learned CNN controls (`rgnn_cnn`) | **No (confirmatory, 99 test maps, 3 seeds).** Beats `cnn_feat` (+11-17%), `cnn_idw` and the same-size `cnn_refine` (+3.6-4.3%), but a 1.9 M-parameter CNN refiner beats it by 5-15% |
 | Anything about 6G / mmWave / sub-THz | **Not supported** by these data |
 
 ![Real Wi-Fi RMSE versus labels](figures/fig2_real_wifi_rmse_vs_labels.png)
@@ -176,6 +185,14 @@ Absolute differences are small compared with the noise of the targets, so always
 | `results_rms/` (branch `rms-run`) | RadioMapSeer results: `prereg_rms.json` + `.sha256` (frozen plan), `classical_hp.json`, `learned_hp.json`, `tune_*_trials*.csv` (pre-fix CNN trials archived as `*_preReluFix.csv`), `checks_rms.json`, `relu_fix_status.json`, `dev_finalcheck_*.csv`, and the confirmatory files `confirm_classical.jsonl`, `confirm_learned.jsonl`, `confirm_models_info.csv` (plus the contrast and RMSE tables, as listed in stage F). CNN weights (`radiounet`, `cnn_feat`, 3 seeds each) are **not** in git; `models_manifest.json` holds hashes of the **retrained** CNN weights (not the confirmatory ones, which are lost) and the retrained weights are in `cnn_weights_backup.zip`, kept outside git |
 | `KAGGLE_RUNBOOK_rms.md` | How to run the study on Kaggle in resumable stages (account, token, dataset, bootstrap cell, stage table, troubleshooting) |
 | `kaggle_sync.py` | Pushes the small result files (json / csv / jsonl / sha256 / md / png, models under 50 MB) from a Kaggle session to branch `rms-run` of the repo and restores them in the next session (`restore`, `push`, `start_background`). Needs a Kaggle Secret `GITHUB_TOKEN`. **Known bug**: see [Known issues](#known-issues-found-while-running-the-radiomapseer-study) |
+| `PLAN_gnn2_DEV.md` | GNN v2: diagnosis, arms, eval set and decision rules written before the run, then the results (section 6) |
+| `rmbench_gnn2.py` | GNN v2 module (imports `rmbench_rms` unchanged): whole-map graph, label attention, coarse path, `rgnn_full`, `rgnn_cnn`, controls `cnn_idw` and `cnn_refine`, training, executor, decision rules |
+| `rmbench_gnn2.ipynb` | Kaggle runner for the GNN v2 dev run (bootstrap from GitHub, module cell, geometry, training, evaluation, decision). Kaggle notebook `compileartisan/rmbench-gnn2` |
+| `PLAN_gnn2_CONFIRM.md` | GNN v2 confirmatory plan (frozen before the run) and its results (section 8) |
+| `make_gnn2_notebooks.py` | Freezes the confirmatory record and generates `rmbench_gnn2_confirm.ipynb` / `rmbench_gnn2_full.ipynb` (Kaggle `compileartisan/rmbench-gnn2-confirm`, `-full`) |
+| `smoke_gnn2.py` | CPU smoke test of `rmbench_gnn2.py` on synthetic maps |
+| `results_gnn2_confirm/` | Confirmatory outputs: frozen record + sha256, per-stage eval JSONL, contrasts, RMSE tables, secondary metrics, model info, training histories, run logs |
+| `results_gnn2/` | GNN v2 dev outputs: `dev_eval.jsonl`, `dev_contrasts.csv`, `dev_rmse_table.csv`, `dev_secondary.csv`, `models_info.csv`, `train_hist.json`, `run_log.json`, `kaggle_run.log`, weights of the three new arms |
 | `diagnose_scene.py`, `diagnose_raster.py` | Geometry-only diagnostics that justified the true-face rasterisation and the 2 m roof cut (bounding-box share inside buildings; horizontal-face heights; ray-tracer settings). Write `scene_check_<slug>.png` and `raster_check_<slug>.png` |
 
 `rmbench_rms.py` is the exception: it is standalone and imports none of the layers below. The layers import each other (`ext3` imports `ext2`, which imports `ext`; `ext6` imports `ext5`; `r8` imports `r7`, which imports `core` and `ext5`), so **all files must sit together** and none may be saved over another. The extension notebooks run a preflight check that stops with an explanation if a file was overwritten.
@@ -1214,6 +1231,48 @@ Training loss at the end was about 0.24-0.44 in the code's scaled units (residua
 **Forking paths so far.** The plan was designed after the negative city and dense-indoor results, Rounds 7-8 (including the unconfirmed `rattn` lead) and after reading Kim et al. and Bufort et al.; `rattn` is deliberately not included. The RadioUNet dev check was run after seeing the val numbers above, and the A / B choice was made on val output (B, 2026-10-26); `cnn_feat` was added after seeing the RadioUNet val numbers. All of this belongs in the supplement table of rounds. The val maps were used for tuning and checkpoint selection, so all val numbers above are optimistic for the tuned arms.
 
 **After the freeze.** The confirmatory results were read after the freeze and no arm, threshold, family or configuration was changed afterwards. The deep-baseline outcome (GNNs 36-70% behind the CNNs) is much larger than the 10-16% the dev numbers suggested; it is reported as it is.
+
+### GNN v2 on RadioMapSeer (dev 2026-12-09, confirmatory 2026-12-10)
+
+**Why.** In the confirmatory run the GNNs lost to the CNNs by 36-70%. The study's GNNs run on separate 64x64 tiles with a small edge radius, so a pixel sees about 20 px of context: at 0.5% labels that holds about 5 labels, and the GNN error was largest in line-of-sight areas (3.1-3.8 dB vs 2.0-2.1 dB for the CNNs), where wide context matters. Tuning had also picked the top of every grid (width, depth, radius).
+
+**What was run.** Plan, arms and decision rules were written before the run (`PLAN_gnn2_DEV.md`). Three new arms were trained across the 501 training maps (8 000 steps, seed 0, fixed settings, no search): `rgnn_full` (whole-map graph of outdoor pixels with obstruction-aware local edges, attention from each pixel to its 8 nearest labels at any distance with offset, distance, line-of-sight and blocked-fraction edge features, and a coarse path over 8x8-pixel cells; residual on `rk_side`), `rgnn_cnn` (the same network on top of `cnn_idw`) and `cnn_refine` (a U-Net with the same inputs, base and size as `rgnn_cnn`). `cnn_idw` = `cnn_feat` + IDW of its errors at the labels (training-free). Evaluated with `idw`, `rk_side`, `rgnn_xmap` and `cnn_feat` (study weights, seed 0) on val maps 12-99 (88 maps), one transmitter per map that the study did not use on that map, 3 densities x 2 label draws. Kaggle T4, 3.0 GPU h.
+
+```
+mean RMSE (dB), 88 eval maps        0.5%    2%      5%     params
+idw                                 3.607   2.653   2.265
+rk_side                             2.830   2.362   2.123
+rgnn_xmap (study, seed 0)           2.574   2.075   1.878  14 089
+rgnn_full (new)                     1.697   1.389   1.262  108 865
+cnn_feat (study, seed 0)            1.644   1.367   1.273  10 932 401
+cnn_idw (control, no training)      1.675   1.412   1.301
+cnn_refine (control)                1.563   1.270   1.162  122 105 + CNN
+rgnn_cnn (new)                      1.469   1.186   1.071  108 865 + CNN
+```
+
+| Question (rule fixed before the run) | Result |
+|---|---|
+| Q1: `rgnn_full` vs `rgnn_xmap`, >= 5% at 2 of 3 densities | **Pass:** +34.3 / +33.3 / +33.0% (CI lower bounds 33.4 / 32.2 / 31.8), every map |
+| Q2: `rgnn_full` vs `cnn_feat`, non-inferior (CI > -5%) / beats | **Non-inferior, does not beat:** -2.7% (significantly worse) / -0.9% (ns) / +1.6% (below the 2% threshold) |
+| Q3: `rgnn_cnn` wins against `cnn_feat`, `cnn_idw` and `cnn_refine` at 2 of 3 densities | **Pass:** +11.2 / +13.7 / +16.4%, +12.8 / +16.5 / +18.1%, +6.8 / +7.3 / +8.5% (all p_holm < 0.001); better than `cnn_refine` on 97-100% of maps |
+
+`rgnn_cnn` is lowest in every region (LOS, NLOS, within 10 px of a building edge) and best on the coverage metric (`bacc_q25` 0.951 / 0.968 / 0.978 vs 0.942 / 0.959 / 0.970 for `cnn_feat`). The arms the study already scored land 3-5% below their confirmatory test numbers, the same val-vs-test gap the study saw, so the pipeline agrees with the study. Caveats: val maps (tuned on by the study's arms, which favours the baselines), one seed, the `cnn_feat` weights are a post-hoc retrain, `cnn_refine` is small (122 k parameters) and trained in 14 min against 76 min for `rgnn_cnn`, the hidden-pixel leak test was run on synthetic maps only, and `rgnn_cnn` infers in 0.15 s per map against 0.03 s for `cnn_feat`. Full numbers: `PLAN_gnn2_DEV.md` section 6 and `results_gnn2/`.
+
+**Confirmatory run (2026-12-10).** Plan `PLAN_gnn2_CONFIRM.md`, frozen record `results_gnn2_confirm/prereg_gnn2.json` (sha256 `a2b3abe93fa21218`, commit `831cb80`, pushed before the results). Added a large CNN refiner control (`cnn_refine_l`, 1.9 M parameters), 3 seeds (seed s refines `cnn_feat` seed s), 99 test maps with 2 transmitters per map that the study never scored, 3 draws per density, and leak checks on real maps (passed: hidden-pixel change at most 5.3e-5 dB; shuffled labels 12.7 dB vs 1.25 dB). 10.8 GPU h.
+
+```
+mean RMSE (dB), 99 test maps, 3 seeds   0.5%    2%      5%     params
+rk_side                                 2.927   2.419   2.169
+rgnn_xmap                               2.648   2.129   1.918  14 089
+rgnn_full                               1.779   1.437   1.296  108 865
+cnn_feat                                1.715   1.425   1.326  10.9 M
+cnn_idw                                 1.867   1.609   1.495
+cnn_refine                              1.589   1.270   1.152  122 105 + CNN
+rgnn_cnn                                1.538   1.229   1.107  108 865 + CNN
+cnn_refine_l                            1.459   1.105   0.962  1 930 721 + CNN
+```
+
+**Primary: NOT POSITIVE.** `rgnn_cnn` wins against `cnn_feat`, `cnn_idw` and `cnn_refine` at 3 of 3 densities but is significantly worse than `cnn_refine_l` at 3 of 3 (-5.3 / -11.1 / -14.8%). **Secondary: `rgnn_full` non-inferior to `cnn_feat`** (-3.2 / -0.4 / +2.7%), +32-33% over `rgnn_xmap`. What this supports: the study's GNN deficit was a receptive-field problem, and a whole-map GNN matches a 100x larger CNN; what it does not support: that message passing is the best way to correct the CNN (a bigger CNN refiner is better). Full numbers: `PLAN_gnn2_CONFIRM.md` section 8.
 
 ### UJI cross-layout runs (partial; descriptive only)
 

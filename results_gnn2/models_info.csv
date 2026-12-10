@@ -1,0 +1,4 @@
+arm,seed,hp,steps_done,steps,params,train_sec,best_ckpt_val_rmse,base_ckpt_val_rmse
+rgnn_cnn,0,"{'width': 64, 'heads': 4, 'n_local': 2, 'n_coarse': 4, 'pool': 8, 'fine_r2': 4.5, 'coarse_r2': 8.0, 'k_lab': 8, 'seg_samples': 32, 'lr': 0.001, 'wd': 1e-05, 'batch': 2}",8000,8000,108865,4564.219918727875,1.250897077124274,1.4679247323075082
+cnn_refine,0,"{'base': 8, 'depth': 4, 'lr': 0.0005, 'wd': 1e-05, 'batch': 2, 'k_lab': 8}",8000,8000,122105,841.7443294525146,1.3414397362619872,1.4679247320184978
+rgnn_full,0,"{'width': 64, 'heads': 4, 'n_local': 2, 'n_coarse': 4, 'pool': 8, 'fine_r2': 4.5, 'coarse_r2': 8.0, 'k_lab': 8, 'seg_samples': 32, 'lr': 0.001, 'wd': 1e-05, 'batch': 2}",8000,8000,108865,4184.28168797493,1.4633787769560194,2.5040544953733264

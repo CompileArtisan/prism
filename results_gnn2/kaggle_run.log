@@ -1,0 +1,255 @@
+[{"stream_name":"stderr","time":12.308732151,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.308783808,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.308789775,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.308793725,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.045371788,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.045423797,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.045430501,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.045435237,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":14.463308049,"data":"Cloning into '/tmp/prism'...\n"}
+,{"stream_name":"stderr","time":14.665778149,"data":"Cloning into '/tmp/prism'...\n"}
+,{"stream_name":"stderr","time":14.665806183,"data":"\n"}
+,{"stream_name":"stderr","time":14.665817062,"data":"Cloning into '/tmp/prism'...\n"}
+,{"stream_name":"stderr","time":33.561678048,"data":"Updating files:  60% (1078/1792)\rUpdating files:  61% (1094/1792)\rUpdating files:  62% (1112/1792)\rUpdating files:  63% (1129/1792)\rUpdating files:  64% (1147/1792)\rUpdating files:  65% (1165/1792)\rUpdating files:  60% (1078/1792)\rUpdating files:  61% (1094/1792)\rUpdating files:  62% (1112/1792)\rUpdating files:  63% (1129/1792)\rUpdating files:  64% (1147/1792)\rUpdating files:  65% (1165/1792)\r\n"}
+,{"stream_name":"stderr","time":33.775713719,"data":"Updating files:  60% (1078/1792)\rUpdating files:  61% (1094/1792)\rUpdating files:  62% (1112/1792)\rUpdating files:  63% (1129/1792)\rUpdating files:  64% (1147/1792)\rUpdating files:  65% (1165/1792)\rUpdating files:  66% (1183/1792)\rUpdating files:  67% (1201/1792)\rUpdating files:  66% (1183/1792)\rUpdating files:  67% (1201/1792)\r\n"}
+,{"stream_name":"stderr","time":34.017773781,"data":"Updating files:  66% (1183/1792)\rUpdating files:  67% (1201/1792)\rUpdating files:  68% (1219/1792)\rUpdating files:  69% (1237/1792)\rUpdating files:  70% (1255/1792)\rUpdating files:  71% (1273/1792)\rUpdating files:  72% (1291/1792)\rUpdating files:  73% (1309/1792)\rUpdating files:  74% (1327/1792)\rUpdating files:  75% (1344/1792)\rUpdating files:  76% (1362/1792)\rUpdating files:  68% (1219/1792)\rUpdating files:  69% (1237/1792)\rUpdating files:  70% (1255/1792)\rUpdating files:  71% (1273/1792)\rUpdating files:  72% (1291/1792)\rUpdating files:  73% (1309/1792)\rUpdating files:  74% (1327/1792)\rUpdating files:  75% (1344/1792)\rUpdating files:  76% (1362/1792)\r\n"}
+,{"stream_name":"stderr","time":34.224648126,"data":"Updating files:  68% (1219/1792)\rUpdating files:  69% (1237/1792)\rUpdating files:  70% (1255/1792)\rUpdating files:  71% (1273/1792)\rUpdating files:  72% (1291/1792)\rUpdating files:  73% (1309/1792)\rUpdating files:  74% (1327/1792)\rUpdating files:  75% (1344/1792)\rUpdating files:  76% (1362/1792)\rUpdating files:  77% (1380/1792)\rUpdating files:  78% (1398/1792)\rUpdating files:  79% (1416/1792)\rUpdating files:  80% (1434/1792)\rUpdating files:  81% (1452/1792)\rUpdating files:  82% (1470/1792)\rUpdating files:  83% (1488/1792)\rUpdating files:  84% (1506/1792)\rUpdating files:  85% (1524/1792)\rUpdating files:  86% (1542/1792)\rUpdating files:  87% (1560/1792)\rUpdating files:  88% (1577/1792)\rUpdating files:  89% (1595/1792)\rUpdating files:  90% (1613/1792)\rUpdating files:  91% (1631/1792)\rUpdating files:  92% (1649/1792)\rUpdating files:  93% (1667/1792)\rUpdating files:  77% (1380/1792)\rUpdating files:  78% (1398/1792)\rUpdating files:  79% (1416/1792)\rUpdating files:  80% (1434/1792)\rUpdating files:  81% (1452/1792)\rUpdating files:  82% (1470/1792)\rUpdating files:  83% (1488/1792)\rUpdating files:  84% (1506/1792)\rUpdating files:  85% (1524/1792)\rUpdating files:  86% (1542/1792)\rUpdating files:  87% (1560/1792)\rUpdating files:  88% (1577/1792)\rUpdating files:  89% (1595/1792)\rUpdating files:  90% (1613/1792)\rUpdating files:  91% (1631/1792)\rUpdating files:  92% (1649/1792)\rUpdating files:  93% (1667/1792)\r\n"}
+,{"stream_name":"stderr","time":34.43943892,"data":"Updating files:  77% (1380/1792)\rUpdating files:  78% (1398/1792)\rUpdating files:  79% (1416/1792)\rUpdating files:  80% (1434/1792)\rUpdating files:  81% (1452/1792)\rUpdating files:  82% (1470/1792)\rUpdating files:  83% (1488/1792)\rUpdating files:  84% (1506/1792)\rUpdating files:  85% (1524/1792)\rUpdating files:  86% (1542/1792)\rUpdating files:  87% (1560/1792)\rUpdating files:  88% (1577/1792)\rUpdating files:  89% (1595/1792)\rUpdating files:  90% (1613/1792)\rUpdating files:  91% (1631/1792)\rUpdating files:  92% (1649/1792)\rUpdating files:  93% (1667/1792)\rUpdating files:  94% (1685/1792)\rUpdating files:  95% (1703/1792)\rUpdating files:  96% (1721/1792)\rUpdating files:  96% (1738/1792)\rUpdating files:  97% (1739/1792)\rUpdating files:  98% (1757/1792)\rUpdating files:  94% (1685/1792)\rUpdating files:  95% (1703/1792)\rUpdating files:  96% (1721/1792)\rUpdating files:  96% (1738/1792)\rUpdating files:  97% (1739/1792)\rUpdating files:  98% (1757/1792)\r\n"}
+,{"stream_name":"stderr","time":34.75103351,"data":"Updating files:  94% (1685/1792)\rUpdating files:  95% (1703/1792)\rUpdating files:  96% (1721/1792)\rUpdating files:  96% (1738/1792)\rUpdating files:  97% (1739/1792)\rUpdating files:  98% (1757/1792)\rUpdating files:  99% (1775/1792)\rUpdating files: 100% (1792/1792)\rUpdating files: 100% (1792/1792), done.\n"}
+,{"stream_name":"stderr","time":34.771324748,"data":"Cloning into '/tmp/RadioUNet'...\n"}
+,{"stream_name":"stderr","time":34.948564407,"data":"Updating files:  99% (1775/1792)\rUpdating files: 100% (1792/1792)\rUpdating files: 100% (1792/1792), done.\n"}
+,{"stream_name":"stderr","time":34.948598301,"data":"Cloning into '/tmp/RadioUNet'...\n"}
+,{"stream_name":"stderr","time":34.948602141,"data":"\n"}
+,{"stream_name":"stderr","time":34.948604827,"data":"Updating files:  99% (1775/1792)\rUpdating files: 100% (1792/1792)\rUpdating files: 100% (1792/1792), done.\n"}
+,{"stream_name":"stderr","time":34.948607827000004,"data":"Cloning into '/tmp/RadioUNet'...\n"}
+,{"stream_name":"stdout","time":34.970815389,"data":"prism commit: ac27f6fc4d6cb47b7cee3603385966a098a0728d\n"}
+,{"stream_name":"stdout","time":102.562549611,"data":"DATA_ROOT = /kaggle/input/datasets/compileartisan/radiomapseer | cnn zip: ['/kaggle/input/notebooks/compileartisan/rmbench-rms/cnn_weights_backup.zip'] | scratch: /tmp | cpus: 4\n"}
+,{"stream_name":"stdout","time":102.583297618,"data":"Writing rmbench_gnn2.py\n"}
+,{"stream_name":"stdout","time":118.309766531,"data":"device cuda Tesla T4\n"}
+,{"stream_name":"stdout","time":118.30979963,"data":"eval maps: 88 | ckpt maps: 12 | rk_side hp: {'ridge': 1.0, 'p': 1.5, 'K': 8}\n"}
+,{"stream_name":"stdout","time":118.309805434,"data":"GNN hp: {'width': 64, 'heads': 4, 'n_local': 2, 'n_coarse': 4, 'pool': 8, 'fine_r2': 4.5, 'coarse_r2': 8.0, 'k_lab': 8, 'seg_samples': 32, 'lr': 0.001, 'wd': 1e-05, 'batch': 2} \n"}
+,{"stream_name":"stdout","time":118.30981015,"data":"refine hp: {'base': 8, 'depth': 4, 'lr': 0.0005, 'wd': 1e-05, 'batch': 2, 'k_lab': 8}\n"}
+,{"stream_name":"stdout","time":264.515107586,"data":"19:58:55 geometry 100/601 maps (141s)\n"}
+,{"stream_name":"stdout","time":381.272344339,"data":"20:00:52 geometry 200/601 maps (257s)\n"}
+,{"stream_name":"stdout","time":497.205974467,"data":"20:02:48 geometry 300/601 maps (373s)\n"}
+,{"stream_name":"stdout","time":614.214600209,"data":"20:04:45 geometry 400/601 maps (490s)\n"}
+,{"stream_name":"stdout","time":745.026494842,"data":"20:06:55 geometry 500/601 maps (621s)\n"}
+,{"stream_name":"stdout","time":749.894662219,"data":"20:07:00 geometry 600/601 maps (626s)\n"}
+,{"stream_name":"stdout","time":757.678871588,"data":"geometry done in 10.7 min | pool 4008 (map, tx) pairs\n"}
+,{"stream_name":"stdout","time":790.044953658,"data":"cnn_weights_backup.zip (post-hoc retrain), manifest match: True\n"}
+,{"stream_name":"stdout","time":790.045012003,"data":"ckpt-map RMSE: cnn_feat 1.443 dB (stored best 1.443) | rgnn_xmap 2.223 dB (stored 2.223)\n"}
+,{"stream_name":"stdout","time":791.722835148,"data":"20:07:42   rgnn_full step 0 (base only) val_rmse 2.338 dB\n"}
+,{"stream_name":"stdout","time":797.093041017,"data":"20:07:47   rgnn_full step 10/20 loss 0.0680 (7s, peak 5.1 GiB)\n"}
+,{"stream_name":"stdout","time":802.098109928,"data":"20:07:52   rgnn_full step 20/20 loss 0.1076 (12s, peak 5.1 GiB)\n"}
+,{"stream_name":"stdout","time":803.330751809,"data":"20:07:54   rgnn_full step 20/20 val_rmse 2.338 dB (best 2.338)\n"}
+,{"stream_name":"stdout","time":803.531536047,"data":"rgnn_full: 108865 params, 0.66 s/step incl. 2 ckpt scorings, peak 5.1 GiB\n"}
+,{"stream_name":"stdout","time":804.324288909,"data":"20:07:55   rgnn_cnn step 0 (base only) val_rmse 1.351 dB\n"}
+,{"stream_name":"stdout","time":809.680326931,"data":"20:08:00   rgnn_cnn step 10/20 loss 0.0196 (6s, peak 5.1 GiB)\n"}
+,{"stream_name":"stdout","time":815.131836022,"data":"20:08:06   rgnn_cnn step 20/20 loss 0.0389 (12s, peak 5.1 GiB)\n"}
+,{"stream_name":"stdout","time":816.082851441,"data":"20:08:06   rgnn_cnn step 20/20 val_rmse 1.344 dB (best 1.344)\n"}
+,{"stream_name":"stdout","time":816.283067171,"data":"rgnn_cnn: 108865 params, 0.64 s/step incl. 2 ckpt scorings, peak 5.1 GiB\n"}
+,{"stream_name":"stdout","time":816.67296828,"data":"20:08:07   cnn_refine step 0 (base only) val_rmse 1.351 dB\n"}
+,{"stream_name":"stdout","time":817.859340938,"data":"20:08:08   cnn_refine step 10/20 loss 0.0193 (2s, peak 0.3 GiB)\n"}
+,{"stream_name":"stdout","time":818.867842351,"data":"20:08:09   cnn_refine step 20/20 loss 0.0390 (3s, peak 0.3 GiB)\n"}
+,{"stream_name":"stdout","time":819.193815483,"data":"20:08:10   cnn_refine step 20/20 val_rmse 1.345 dB (best 1.345)\n"}
+,{"stream_name":"stdout","time":819.200217971,"data":"cnn_refine: 122105 params, 0.16 s/step incl. 2 ckpt scorings, peak 0.3 GiB\n"}
+,{"stream_name":"stdout","time":819.217739044,"data":"20:08:10 training rgnn_cnn hp={'width': 64, 'heads': 4, 'n_local': 2, 'n_coarse': 4, 'pool': 8, 'fine_r2': 4.5, 'coarse_r2': 8.0, 'k_lab': 8, 'seg_samples': 32, 'lr': 0.001, 'wd': 1e-05, 'batch': 2}\n"}
+,{"stream_name":"stdout","time":824.887074828,"data":"20:08:15   rgnn_cnn step 0 (base only) val_rmse 1.468 dB\n"}
+,{"stream_name":"stdout","time":1103.692558693,"data":"20:12:54   rgnn_cnn step 500/8000 loss 0.0395 (284s, peak 5.5 GiB)\n"}
+,{"stream_name":"stdout","time":1109.511234836,"data":"20:13:00   rgnn_cnn step 500/8000 val_rmse 1.436 dB (best 1.436)\n"}
+,{"stream_name":"stdout","time":1390.267340591,"data":"20:17:41   rgnn_cnn step 1000/8000 loss 0.0180 (571s, peak 5.5 GiB)\n"}
+,{"stream_name":"stdout","time":1396.09418547,"data":"20:17:46   rgnn_cnn step 1000/8000 val_rmse 1.382 dB (best 1.382)\n"}
+,{"stream_name":"stdout","time":1675.023294443,"data":"20:22:25   rgnn_cnn step 1500/8000 loss 0.0201 (856s, peak 5.6 GiB)\n"}
+,{"stream_name":"stdout","time":1680.849867244,"data":"20:22:31   rgnn_cnn step 1500/8000 val_rmse 1.393 dB (best 1.382)\n"}
+,{"stream_name":"stdout","time":1958.18887104,"data":"20:27:09   rgnn_cnn step 2000/8000 loss 0.0174 (1139s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":1964.003153466,"data":"20:27:14   rgnn_cnn step 2000/8000 val_rmse 1.335 dB (best 1.335)\n"}
+,{"stream_name":"stdout","time":2243.644752047,"data":"20:31:54   rgnn_cnn step 2500/8000 loss 0.0208 (1424s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":2249.465660465,"data":"20:32:00   rgnn_cnn step 2500/8000 val_rmse 1.327 dB (best 1.327)\n"}
+,{"stream_name":"stdout","time":2526.561394596,"data":"20:36:37   rgnn_cnn step 3000/8000 loss 0.0109 (1707s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":2532.387678936,"data":"20:36:43   rgnn_cnn step 3000/8000 val_rmse 1.321 dB (best 1.321)\n"}
+,{"stream_name":"stdout","time":2811.895971256,"data":"20:41:22   rgnn_cnn step 3500/8000 loss 0.0157 (1993s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":2817.723517711,"data":"20:41:28   rgnn_cnn step 3500/8000 val_rmse 1.298 dB (best 1.298)\n"}
+,{"stream_name":"stdout","time":3098.876071592,"data":"20:46:09   rgnn_cnn step 4000/8000 loss 0.0099 (2280s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":3104.720169366,"data":"20:46:15   rgnn_cnn step 4000/8000 val_rmse 1.292 dB (best 1.292)\n"}
+,{"stream_name":"stdout","time":3382.525758725,"data":"20:50:53   rgnn_cnn step 4500/8000 loss 0.0254 (2563s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":3388.347590117,"data":"20:50:59   rgnn_cnn step 4500/8000 val_rmse 1.286 dB (best 1.286)\n"}
+,{"stream_name":"stdout","time":3666.171140556,"data":"20:55:37   rgnn_cnn step 5000/8000 loss 0.0169 (2847s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":3672.012014913,"data":"20:55:42   rgnn_cnn step 5000/8000 val_rmse 1.272 dB (best 1.272)\n"}
+,{"stream_name":"stdout","time":3951.383512564,"data":"21:00:22   rgnn_cnn step 5500/8000 loss 0.0202 (3132s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":3957.205367109,"data":"21:00:28   rgnn_cnn step 5500/8000 val_rmse 1.267 dB (best 1.267)\n"}
+,{"stream_name":"stdout","time":4236.337673867,"data":"21:05:07   rgnn_cnn step 6000/8000 loss 0.0126 (3417s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":4242.161582518,"data":"21:05:13   rgnn_cnn step 6000/8000 val_rmse 1.262 dB (best 1.262)\n"}
+,{"stream_name":"stdout","time":4521.745020544,"data":"21:09:52   rgnn_cnn step 6500/8000 loss 0.0219 (3703s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":4527.569499737,"data":"21:09:58   rgnn_cnn step 6500/8000 val_rmse 1.256 dB (best 1.256)\n"}
+,{"stream_name":"stdout","time":4806.580409767,"data":"21:14:37   rgnn_cnn step 7000/8000 loss 0.0248 (3987s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":4812.402026111,"data":"21:14:43   rgnn_cnn step 7000/8000 val_rmse 1.255 dB (best 1.255)\n"}
+,{"stream_name":"stdout","time":5092.707131251,"data":"21:19:23   rgnn_cnn step 7500/8000 loss 0.0175 (4273s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5098.530281595,"data":"21:19:29   rgnn_cnn step 7500/8000 val_rmse 1.252 dB (best 1.252)\n"}
+,{"stream_name":"stdout","time":5377.609343765,"data":"21:24:08   rgnn_cnn step 8000/8000 loss 0.0114 (4558s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5383.440916175,"data":"21:24:14   rgnn_cnn step 8000/8000 val_rmse 1.251 dB (best 1.251)\n"}
+,{"stream_name":"stdout","time":5383.469036014,"data":"21:24:14 training cnn_refine hp={'base': 8, 'depth': 4, 'lr': 0.0005, 'wd': 1e-05, 'batch': 2, 'k_lab': 8}\n"}
+,{"stream_name":"stdout","time":5385.515697087,"data":"21:24:16   cnn_refine step 0 (base only) val_rmse 1.468 dB\n"}
+,{"stream_name":"stdout","time":5436.612784788,"data":"21:25:07   cnn_refine step 500/8000 loss 0.0387 (53s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5438.605604761,"data":"21:25:09   cnn_refine step 500/8000 val_rmse 1.423 dB (best 1.423)\n"}
+,{"stream_name":"stdout","time":5489.197209732,"data":"21:26:00   cnn_refine step 1000/8000 loss 0.0192 (106s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5491.190356778,"data":"21:26:02   cnn_refine step 1000/8000 val_rmse 1.408 dB (best 1.408)\n"}
+,{"stream_name":"stdout","time":5542.176167199,"data":"21:26:53   cnn_refine step 1500/8000 loss 0.0199 (159s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5544.163372068,"data":"21:26:55   cnn_refine step 1500/8000 val_rmse 1.400 dB (best 1.400)\n"}
+,{"stream_name":"stdout","time":5594.649876394,"data":"21:27:45   cnn_refine step 2000/8000 loss 0.0186 (211s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5596.643087868,"data":"21:27:47   cnn_refine step 2000/8000 val_rmse 1.391 dB (best 1.391)\n"}
+,{"stream_name":"stdout","time":5647.0193911,"data":"21:28:37   cnn_refine step 2500/8000 loss 0.0208 (264s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5649.011910833,"data":"21:28:39   cnn_refine step 2500/8000 val_rmse 1.385 dB (best 1.385)\n"}
+,{"stream_name":"stdout","time":5698.876592444,"data":"21:29:29   cnn_refine step 3000/8000 loss 0.0119 (315s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5700.877949389,"data":"21:29:31   cnn_refine step 3000/8000 val_rmse 1.376 dB (best 1.376)\n"}
+,{"stream_name":"stdout","time":5751.451087991,"data":"21:30:22   cnn_refine step 3500/8000 loss 0.0167 (368s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5753.447912661,"data":"21:30:24   cnn_refine step 3500/8000 val_rmse 1.369 dB (best 1.369)\n"}
+,{"stream_name":"stdout","time":5804.003699668,"data":"21:31:14   cnn_refine step 4000/8000 loss 0.0113 (421s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5805.993320079,"data":"21:31:16   cnn_refine step 4000/8000 val_rmse 1.364 dB (best 1.364)\n"}
+,{"stream_name":"stdout","time":5856.505770473,"data":"21:32:07   cnn_refine step 4500/8000 loss 0.0282 (473s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5858.495993292,"data":"21:32:09   cnn_refine step 4500/8000 val_rmse 1.357 dB (best 1.357)\n"}
+,{"stream_name":"stdout","time":5908.51006408,"data":"21:32:59   cnn_refine step 5000/8000 loss 0.0194 (525s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5910.495657897,"data":"21:33:01   cnn_refine step 5000/8000 val_rmse 1.355 dB (best 1.355)\n"}
+,{"stream_name":"stdout","time":5960.766948872,"data":"21:33:51   cnn_refine step 5500/8000 loss 0.0240 (577s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":5962.756440131,"data":"21:33:53   cnn_refine step 5500/8000 val_rmse 1.347 dB (best 1.347)\n"}
+,{"stream_name":"stdout","time":6012.77943117,"data":"21:34:43   cnn_refine step 6000/8000 loss 0.0145 (629s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":6014.774518914,"data":"21:34:45   cnn_refine step 6000/8000 val_rmse 1.345 dB (best 1.345)\n"}
+,{"stream_name":"stdout","time":6065.431401026,"data":"21:35:36   cnn_refine step 6500/8000 loss 0.0242 (682s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":6067.422005368,"data":"21:35:38   cnn_refine step 6500/8000 val_rmse 1.344 dB (best 1.344)\n"}
+,{"stream_name":"stdout","time":6117.778036627,"data":"21:36:28   cnn_refine step 7000/8000 loss 0.0296 (734s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":6119.766378962,"data":"21:36:30   cnn_refine step 7000/8000 val_rmse 1.342 dB (best 1.342)\n"}
+,{"stream_name":"stdout","time":6171.097876933,"data":"21:37:21   cnn_refine step 7500/8000 loss 0.0214 (788s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":6173.090252397,"data":"21:37:23   cnn_refine step 7500/8000 val_rmse 1.342 dB (best 1.342)\n"}
+,{"stream_name":"stdout","time":6223.231543753,"data":"21:38:14   cnn_refine step 8000/8000 loss 0.0131 (840s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":6225.218400203,"data":"21:38:16   cnn_refine step 8000/8000 val_rmse 1.341 dB (best 1.341)\n"}
+,{"stream_name":"stdout","time":6225.23056689,"data":"21:38:16 training rgnn_full hp={'width': 64, 'heads': 4, 'n_local': 2, 'n_coarse': 4, 'pool': 8, 'fine_r2': 4.5, 'coarse_r2': 8.0, 'k_lab': 8, 'seg_samples': 32, 'lr': 0.001, 'wd': 1e-05, 'batch': 2}\n"}
+,{"stream_name":"stdout","time":6232.484008203,"data":"21:38:23   rgnn_full step 0 (base only) val_rmse 2.504 dB\n"}
+,{"stream_name":"stdout","time":6486.712197002,"data":"21:42:37   rgnn_full step 500/8000 loss 0.0782 (261s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":6493.814657419,"data":"21:42:44   rgnn_full step 500/8000 val_rmse 2.125 dB (best 2.125)\n"}
+,{"stream_name":"stdout","time":6749.36977793,"data":"21:47:00   rgnn_full step 1000/8000 loss 0.0337 (524s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":6756.446058538,"data":"21:47:07   rgnn_full step 1000/8000 val_rmse 1.999 dB (best 1.999)\n"}
+,{"stream_name":"stdout","time":7010.094705191,"data":"21:51:20   rgnn_full step 1500/8000 loss 0.0441 (785s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":7017.24266231,"data":"21:51:28   rgnn_full step 1500/8000 val_rmse 1.879 dB (best 1.879)\n"}
+,{"stream_name":"stdout","time":7269.498996998,"data":"21:55:40   rgnn_full step 2000/8000 loss 0.0383 (1044s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":7276.653943001,"data":"21:55:47   rgnn_full step 2000/8000 val_rmse 1.740 dB (best 1.740)\n"}
+,{"stream_name":"stdout","time":7531.133120636,"data":"22:00:02   rgnn_full step 2500/8000 loss 0.0254 (1306s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":7538.327624844,"data":"22:00:09   rgnn_full step 2500/8000 val_rmse 1.692 dB (best 1.692)\n"}
+,{"stream_name":"stdout","time":7790.125734339,"data":"22:04:20   rgnn_full step 3000/8000 loss 0.0190 (1565s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":7797.24160153,"data":"22:04:28   rgnn_full step 3000/8000 val_rmse 1.638 dB (best 1.638)\n"}
+,{"stream_name":"stdout","time":8051.639547916,"data":"22:08:42   rgnn_full step 3500/8000 loss 0.0262 (1826s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":8058.746526325,"data":"22:08:49   rgnn_full step 3500/8000 val_rmse 1.578 dB (best 1.578)\n"}
+,{"stream_name":"stdout","time":8314.623243972,"data":"22:13:05   rgnn_full step 4000/8000 loss 0.0149 (2089s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":8321.851251208,"data":"22:13:12   rgnn_full step 4000/8000 val_rmse 1.560 dB (best 1.560)\n"}
+,{"stream_name":"stdout","time":8574.280989716,"data":"22:17:25   rgnn_full step 4500/8000 loss 0.0420 (2349s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":8581.498838721,"data":"22:17:32   rgnn_full step 4500/8000 val_rmse 1.555 dB (best 1.555)\n"}
+,{"stream_name":"stdout","time":8834.092674189,"data":"22:21:44   rgnn_full step 5000/8000 loss 0.0218 (2609s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":8841.23755667,"data":"22:21:52   rgnn_full step 5000/8000 val_rmse 1.520 dB (best 1.520)\n"}
+,{"stream_name":"stdout","time":9095.481751018,"data":"22:26:06   rgnn_full step 5500/8000 loss 0.0292 (2870s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":9102.564596296,"data":"22:26:13   rgnn_full step 5500/8000 val_rmse 1.507 dB (best 1.507)\n"}
+,{"stream_name":"stdout","time":9356.535415959,"data":"22:30:27   rgnn_full step 6000/8000 loss 0.0178 (3131s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":9363.755415533,"data":"22:30:34   rgnn_full step 6000/8000 val_rmse 1.490 dB (best 1.490)\n"}
+,{"stream_name":"stdout","time":9618.117811953,"data":"22:34:48   rgnn_full step 6500/8000 loss 0.0311 (3393s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":9625.217602493,"data":"22:34:56   rgnn_full step 6500/8000 val_rmse 1.477 dB (best 1.477)\n"}
+,{"stream_name":"stdout","time":9879.086508848,"data":"22:39:09   rgnn_full step 7000/8000 loss 0.0411 (3654s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":9886.13249839,"data":"22:39:17   rgnn_full step 7000/8000 val_rmse 1.476 dB (best 1.476)\n"}
+,{"stream_name":"stdout","time":10141.268981684,"data":"22:43:32   rgnn_full step 7500/8000 loss 0.0314 (3916s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":10148.327478477,"data":"22:43:39   rgnn_full step 7500/8000 val_rmse 1.466 dB (best 1.466)\n"}
+,{"stream_name":"stdout","time":10402.320822141,"data":"22:47:53   rgnn_full step 8000/8000 loss 0.0161 (4177s, peak 5.7 GiB)\n"}
+,{"stream_name":"stdout","time":10409.51604331,"data":"22:48:00   rgnn_full step 8000/8000 val_rmse 1.463 dB (best 1.463)\n"}
+,{"stream_name":"stdout","time":10409.616968479,"data":"       arm  params  steps_done   train_sec  base_ckpt_val_rmse  best_ckpt_val_rmse\n"}
+,{"stream_name":"stdout","time":10409.616996306,"data":"  rgnn_cnn  108865        8000 4564.219919            1.467925            1.250897\n"}
+,{"stream_name":"stdout","time":10409.617005681,"data":"cnn_refine  122105        8000  841.744329            1.467925            1.341440\n"}
+,{"stream_name":"stdout","time":10409.617009102,"data":" rgnn_full  108865        8000 4184.281688            2.504054            1.463379\n"}
+,{"stream_name":"stdout","time":10464.824503162,"data":"22:48:55   eval: 10/88 maps (55s)\n"}
+,{"stream_name":"stdout","time":10518.470426669,"data":"22:49:49   eval: 20/88 maps (109s)\n"}
+,{"stream_name":"stdout","time":10573.157970707,"data":"22:50:43   eval: 30/88 maps (163s)\n"}
+,{"stream_name":"stdout","time":10631.410461359,"data":"22:51:42   eval: 40/88 maps (222s)\n"}
+,{"stream_name":"stdout","time":10684.89507392,"data":"22:52:35   eval: 50/88 maps (275s)\n"}
+,{"stream_name":"stdout","time":10737.844546759,"data":"22:53:28   eval: 60/88 maps (328s)\n"}
+,{"stream_name":"stdout","time":10791.277562629,"data":"22:54:22   eval: 70/88 maps (382s)\n"}
+,{"stream_name":"stdout","time":10840.959466788,"data":"22:55:11   eval: 80/88 maps (431s)\n"}
+,{"stream_name":"stdout","time":10881.886437859,"data":"eval done in 7.9 min: 4224 rows, 88 maps\n"}
+,{"stream_name":"stdout","time":10881.886470853,"data":"\n"}
+,{"stream_name":"stdout","time":10881.886475903,"data":"mean RMSE (dB), 88 eval maps:\n"}
+,{"stream_name":"stdout","time":10881.886480242,"data":"alpha       0.005  0.020  0.050\n"}
+,{"stream_name":"stdout","time":10881.88648603,"data":"arm                            \n"}
+,{"stream_name":"stdout","time":10881.886495196,"data":"idw         3.607  2.653  2.265\n"}
+,{"stream_name":"stdout","time":10881.886498291,"data":"rk_side     2.830  2.362  2.123\n"}
+,{"stream_name":"stdout","time":10881.886501191,"data":"rgnn_xmap   2.574  2.075  1.878\n"}
+,{"stream_name":"stdout","time":10881.8865042,"data":"rgnn_full   1.697  1.389  1.262\n"}
+,{"stream_name":"stdout","time":10881.886506997,"data":"cnn_feat    1.644  1.367  1.273\n"}
+,{"stream_name":"stdout","time":10881.886527338,"data":"cnn_idw     1.675  1.412  1.301\n"}
+,{"stream_name":"stdout","time":10881.886530614,"data":"cnn_refine  1.563  1.270  1.162\n"}
+,{"stream_name":"stdout","time":10881.886533583,"data":"rgnn_cnn    1.469  1.186  1.071\n"}
+,{"stream_name":"stdout","time":10882.559788116,"data":"   family          A          B  alpha  n_maps  mean_A  mean_B  gain_pct  ci_lo  ci_hi  p_holm      verdict  frac_maps_A_better\n"}
+,{"stream_name":"stdout","time":10882.559819707,"data":"   Q1_fix  rgnn_full  rgnn_xmap  0.005      88   1.697   2.574    34.273 33.364 35.187   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559827503,"data":"   Q1_fix  rgnn_full  rgnn_xmap  0.020      88   1.389   2.075    33.319 32.229 34.363   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559845159,"data":"   Q1_fix  rgnn_full  rgnn_xmap  0.050      88   1.262   1.878    33.006 31.793 34.165   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559849961,"data":"Q2_vs_cnn  rgnn_full   cnn_feat  0.005      88   1.697   1.644    -2.719 -3.855 -1.563   0.000      A worse               0.273\n"}
+,{"stream_name":"stdout","time":10882.559854547,"data":"Q2_vs_cnn  rgnn_full   cnn_feat  0.020      88   1.389   1.367    -0.936 -2.135  0.325   0.141 inconclusive               0.386\n"}
+,{"stream_name":"stdout","time":10882.559858863,"data":"Q2_vs_cnn  rgnn_full   cnn_feat  0.050      88   1.262   1.273     1.580  0.275  2.966   0.048     A better               0.580\n"}
+,{"stream_name":"stdout","time":10882.559862314,"data":"Q3_refine   rgnn_cnn   cnn_feat  0.005      88   1.469   1.644    11.185 10.482 11.917   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559865992,"data":"Q3_refine   rgnn_cnn   cnn_feat  0.020      88   1.186   1.367    13.730 12.969 14.515   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559869618,"data":"Q3_refine   rgnn_cnn   cnn_feat  0.050      88   1.071   1.273    16.380 15.458 17.331   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559873264,"data":"Q3_refine   rgnn_cnn    cnn_idw  0.005      88   1.469   1.675    12.754 11.909 13.612   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559876952,"data":"Q3_refine   rgnn_cnn    cnn_idw  0.020      88   1.186   1.412    16.460 15.549 17.387   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559880713,"data":"Q3_refine   rgnn_cnn    cnn_idw  0.050      88   1.071   1.301    18.100 17.223 18.961   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559884503,"data":"Q3_refine   rgnn_cnn cnn_refine  0.005      88   1.469   1.563     6.787  5.743  8.211   0.000     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559888185,"data":"Q3_refine   rgnn_cnn cnn_refine  0.020      88   1.186   1.270     7.291  6.114  8.909   0.000     A better               0.966\n"}
+,{"stream_name":"stdout","time":10882.559891976,"data":"Q3_refine   rgnn_cnn cnn_refine  0.050      88   1.071   1.162     8.499  7.238 10.228   0.000     A better               0.989\n"}
+,{"stream_name":"stdout","time":10882.559898099,"data":"  context    cnn_idw   cnn_feat  0.005      88   1.675   1.644    -1.885 -2.561 -1.242   0.001      A worse               0.182\n"}
+,{"stream_name":"stdout","time":10882.559903082,"data":"  context    cnn_idw   cnn_feat  0.020      88   1.412   1.367    -3.348 -3.966 -2.734   0.001      A worse               0.091\n"}
+,{"stream_name":"stdout","time":10882.559907641,"data":"  context    cnn_idw   cnn_feat  0.050      88   1.301   1.273    -2.106 -2.531 -1.655   0.001      A worse               0.182\n"}
+,{"stream_name":"stdout","time":10882.559911661,"data":"  context cnn_refine   cnn_feat  0.005      88   1.563   1.644     4.244  2.207  5.458   0.001     A better               0.989\n"}
+,{"stream_name":"stdout","time":10882.559934272,"data":"  context cnn_refine   cnn_feat  0.020      88   1.270   1.367     6.277  3.719  7.761   0.001     A better               0.989\n"}
+,{"stream_name":"stdout","time":10882.559939112,"data":"  context cnn_refine   cnn_feat  0.050      88   1.162   1.273     7.912  5.429  9.377   0.001     A better               0.977\n"}
+,{"stream_name":"stdout","time":10882.559943706,"data":"  context   cnn_feat    rk_side  0.005      88   1.644   2.830    41.491 40.390 42.558   0.001     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.55994767,"data":"  context   cnn_feat    rk_side  0.020      88   1.367   2.362    41.589 40.492 42.631   0.001     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559957146,"data":"  context   cnn_feat    rk_side  0.050      88   1.273   2.123    39.327 38.169 40.461   0.001     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559961536,"data":"  context  rgnn_xmap    rk_side  0.005      88   2.574   2.830     8.774  8.079  9.438   0.001     A better               0.989\n"}
+,{"stream_name":"stdout","time":10882.559965392,"data":"  context  rgnn_xmap    rk_side  0.020      88   2.075   2.362    11.724 10.913 12.488   0.001     A better               0.989\n"}
+,{"stream_name":"stdout","time":10882.559969571,"data":"  context  rgnn_xmap    rk_side  0.050      88   1.878   2.123    11.040 10.252 11.758   0.001     A better               0.989\n"}
+,{"stream_name":"stdout","time":10882.55997337,"data":"  context  rgnn_full    rk_side  0.005      88   1.697   2.830    39.974 38.861 41.072   0.001     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559977368,"data":"  context  rgnn_full    rk_side  0.020      88   1.389   2.362    41.141 40.064 42.238   0.001     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559981253,"data":"  context  rgnn_full    rk_side  0.050      88   1.262   2.123    40.417 39.280 41.501   0.001     A better               1.000\n"}
+,{"stream_name":"stdout","time":10882.559985379,"data":"\n"}
+,{"stream_name":"stdout","time":10882.559988877,"data":"DECISION: {\n"}
+,{"stream_name":"stdout","time":10882.559992637,"data":" \"Q1_fix\": {\n"}
+,{"stream_name":"stdout","time":10882.559997394,"data":"  \"pass_\": true,\n"}
+,{"stream_name":"stdout","time":10882.560001626,"data":"  \"n_dens\": 3\n"}
+,{"stream_name":"stdout","time":10882.560005339,"data":" },\n"}
+,{"stream_name":"stdout","time":10882.560009555,"data":" \"Q2_vs_cnn\": {\n"}
+,{"stream_name":"stdout","time":10882.560013771,"data":"  \"noninferior\": true,\n"}
+,{"stream_name":"stdout","time":10882.560018085,"data":"  \"beats\": false,\n"}
+,{"stream_name":"stdout","time":10882.56002366,"data":"  \"n_dens\": 3\n"}
+,{"stream_name":"stdout","time":10882.560027348,"data":" },\n"}
+,{"stream_name":"stdout","time":10882.560031223,"data":" \"Q3_refine\": {\n"}
+,{"stream_name":"stdout","time":10882.560035609,"data":"  \"pass_\": true,\n"}
+,{"stream_name":"stdout","time":10882.560039628,"data":"  \"per\": {\n"}
+,{"stream_name":"stdout","time":10882.560043243,"data":"   \"cnn_feat\": {\n"}
+,{"stream_name":"stdout","time":10882.560046795,"data":"    \"n_win\": 3,\n"}
+,{"stream_name":"stdout","time":10882.560050522,"data":"    \"n_worse\": 0,\n"}
+,{"stream_name":"stdout","time":10882.56005416,"data":"    \"n_dens\": 3\n"}
+,{"stream_name":"stdout","time":10882.560057774,"data":"   },\n"}
+,{"stream_name":"stdout","time":10882.560061292,"data":"   \"cnn_idw\": {\n"}
+,{"stream_name":"stdout","time":10882.560064892,"data":"    \"n_win\": 3,\n"}
+,{"stream_name":"stdout","time":10882.560068457,"data":"    \"n_worse\": 0,\n"}
+,{"stream_name":"stdout","time":10882.560072055,"data":"    \"n_dens\": 3\n"}
+,{"stream_name":"stdout","time":10882.56007555,"data":"   },\n"}
+,{"stream_name":"stdout","time":10882.560079101,"data":"   \"cnn_refine\": {\n"}
+,{"stream_name":"stdout","time":10882.56008275,"data":"    \"n_win\": 3,\n"}
+,{"stream_name":"stdout","time":10882.560088148,"data":"    \"n_worse\": 0,\n"}
+,{"stream_name":"stdout","time":10882.560091749,"data":"    \"n_dens\": 3\n"}
+,{"stream_name":"stdout","time":10882.560097296,"data":"   }\n"}
+,{"stream_name":"stdout","time":10882.560100821,"data":"  }\n"}
+,{"stream_name":"stdout","time":10882.560104201,"data":" }\n"}
+,{"stream_name":"stdout","time":10882.560113856,"data":"}\n"}
+,{"stream_name":"stdout","time":10882.560118601,"data":"outputs: ['dev_contrasts.csv', 'dev_eval.jsonl', 'dev_rmse_table.csv', 'dev_secondary.csv', 'eval_tx.json', 'models', 'models_info.csv', 'run_log.json', 'train_hist.json']\n"}
+,{"stream_name":"stderr","time":10887.899457666,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":10887.89948764,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":10888.130276958,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":10888.13030927,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":10889.041522685,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":10889.136618074,"data":"[NbConvertApp] Writing 65737 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":10891.715013179,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":10892.40032659,"data":"[NbConvertApp] Writing 517555 bytes to __results__.html\n"}
+]

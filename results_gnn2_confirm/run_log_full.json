@@ -1,0 +1,25 @@
+{
+ "stage": "full",
+ "started_utc": "2026-12-10 11:19:53",
+ "notes": [],
+ "cnn_feat_source": {
+  "0": "zip, manifest match: True",
+  "1": "zip, manifest match: True",
+  "2": "zip, manifest match: True"
+ },
+ "checks": [
+  {
+   "arm": "rgnn_full",
+   "max_abs_change_db": 3.814697265625e-05,
+   "passed": true
+  }
+ ],
+ "decision": {
+  "secondary_full": {
+   "noninferior": true,
+   "beats": false,
+   "n_dens": 3
+  }
+ },
+ "finished_utc": "2026-12-10 15:43:32"
+}

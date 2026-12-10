@@ -19,10 +19,12 @@ torch, nn, TF = R.torch, R.nn, R.TF
 from torch.utils.checkpoint import checkpoint as _ckpt
 
 NEW_ARMS = ["rgnn_full", "rgnn_cnn", "cnn_refine"]
-CNN_BASED = ("rgnn_cnn", "cnn_refine", "cnn_idw")
+REFINERS = ("cnn_refine", "cnn_refine_l")          # learned CNN controls (small / large)
+CNN_BASED = ("rgnn_cnn", "cnn_refine", "cnn_refine_l", "cnn_idw")
 GNN_HP = dict(width=64, heads=4, n_local=2, n_coarse=4, pool=8, fine_r2=4.5, coarse_r2=8.0, k_lab=8, seg_samples=32,
               lr=1e-3, wd=1e-5, batch=2)
 REFINE_HP = dict(base=8, depth=4, lr=5e-4, wd=1e-5, batch=2, k_lab=8)     # k_lab: K of the cnn_idw base
+REFINE_L_HP = dict(REFINE_HP, base=32)              # confirmatory large control (about 1.9 M parameters)
 N_LABF = 14          # label-edge feature size (see prepare)
 QUESTIONS = {
     "Q1_fix": dict(pairs=[("rgnn_full", "rgnn_xmap")]),
@@ -35,6 +37,8 @@ STAT2 = dict(R.STAT, n_perm=20000, n_boot=10000)
 
 
 def default_hp(arm):
+    if arm == "cnn_refine_l":
+        return dict(REFINE_L_HP)
     return dict(REFINE_HP) if arm == "cnn_refine" else dict(GNN_HP)
 
 
@@ -167,7 +171,7 @@ def prepare(arm, items, hp, cfg, dev, cnn=None, want_graph=True):
             err = rl - prb[li]                                     # what the ridge mean leaves at each label
             pre[s0:s1] = prb[pb]
             base[s0:s1] = torch.from_numpy(it["base"]).to(dev).reshape(-1)[pb]
-        if arm == "cnn_refine" or arm == "cnn_idw":
+        if arm in REFINERS or arm == "cnn_idw":
             continue
         lp = lc[ii]                                                # (n,K,2)
         off = lp - qc[:, None, :]
@@ -275,7 +279,7 @@ class GNN2(nn.Module):
 
 
 def build_model(arm, hp):
-    if arm == "cnn_refine":
+    if arm in REFINERS:
         m = R.CompactUNet(11, base=int(hp["base"]), depth=int(hp["depth"]))
         nn.init.zeros_(m.out.weight); nn.init.zeros_(m.out.bias)
         return m
@@ -298,7 +302,7 @@ def forward_nodes(arm, model, P, items, dev):
     """Prediction (residual / sc) at every node = base + learned correction."""
     if arm == "cnn_idw":
         return P["base"]
-    if arm == "cnn_refine":
+    if arm in REFINERS:
         o = model(refine_input(P, items, dev))[:, 0]
         return P["base"] + o.reshape(P["B"], -1)[P["b_of"], P["pix"]]
     return P["base"] + model(P)
@@ -369,7 +373,7 @@ def train(arm, hp, cfg, pool, ckpt_ctxs, steps, seed=0, cnn=None, ckpt_every=500
         for step in range(1, steps + 1):
             model.train()
             items = pf.get()
-            P = prepare(arm, items, hp, cfg, dev, cnn, want_graph=arm != "cnn_refine")
+            P = prepare(arm, items, hp, cfg, dev, cnn, want_graph=arm not in REFINERS)
             out = forward_nodes(arm, model, P, items, dev)
             lm = P["lossm"]
             loss = ((out - P["target"]) ** 2)[lm].mean() if lm.any() else out.sum() * 0.0
@@ -447,30 +451,40 @@ def eval_tx(cfg, m, sim=None):
     return None
 
 
-def run_eval(cfg, maps, predictors, out_path, n_draws=2, role="gnn2eval"):
-    """predictors: {arm: fn(ctx, lab) -> yhat dB}. Resumable per (map, arm)."""
+def split_name(name):
+    """'rgnn_cnn@1' -> ('rgnn_cnn', 1); 'rk_side' -> ('rk_side', -1)."""
+    a, _, sd = name.partition("@")
+    return a, (int(sd) if sd else -1)
+
+
+def run_eval(cfg, maps, predictors, out_path, n_draws=2, role="gnn2eval", tx_fn=None):
+    """predictors: {name: fn(ctx, lab) -> yhat dB}; name = arm or 'arm@seed'. tx_fn(m) -> transmitters
+       (default: the dev-run eval transmitter). Resumable per (map, tx, name)."""
+    tx_fn = tx_fn or (lambda m: [t for t in [eval_tx(cfg, m)] if t is not None])
     done = R.read_jsonl(out_path)
-    have = set(zip(done["map"].astype(int), done["arm"])) if len(done) else set()
+    have = set()
+    if len(done):
+        nm = done["name"] if "name" in done else done["arm"]
+        have = set(zip(done["map"].astype(int), done["tx"].astype(int), nm))
     t0 = time.time()
     for i, m in enumerate(maps):
-        arms = [a for a in predictors if (int(m), a) not in have]
-        if not arms:
-            continue
-        t = eval_tx(cfg, m)
-        if t is None:
-            continue
-        ctx = R.get_ctx(m, t)
-        rows = []
-        for ai, alpha in enumerate(cfg["alphas"]):
-            for d in range(n_draws):
-                lab = R.make_lab(ctx, alpha, R.label_draw_rng(cfg, m, t, ai, d, role), "random", min_labels=cfg["min_labels"])
-                for a in arms:
-                    t1 = time.time()
-                    yhat = predictors[a](ctx, lab)
-                    rows.append(dict(arm=a, map=int(m), tx=int(t), alpha=alpha, draw=d, n_lab=lab.n, t_sec=time.time() - t1,
-                                     **R.compute_metrics(ctx, lab, yhat)))
-        ctx.tg_cache.clear()
-        R.append_jsonl(out_path, rows)
+        for t in tx_fn(m):
+            names = [n for n in predictors if (int(m), int(t), n) not in have]
+            if not names:
+                continue
+            ctx = R.get_ctx(m, t)
+            rows = []
+            for ai, alpha in enumerate(cfg["alphas"]):
+                for d in range(n_draws):
+                    lab = R.make_lab(ctx, alpha, R.label_draw_rng(cfg, m, t, ai, d, role), "random", min_labels=cfg["min_labels"])
+                    for n in names:
+                        t1 = time.time()
+                        yhat = predictors[n](ctx, lab)
+                        a, sd = split_name(n)
+                        rows.append(dict(arm=a, seed=sd, name=n, map=int(m), tx=int(t), alpha=alpha, draw=d, n_lab=lab.n,
+                                         t_sec=time.time() - t1, **R.compute_metrics(ctx, lab, yhat)))
+            ctx.tg_cache.clear()
+            R.append_jsonl(out_path, rows)
         if (i + 1) % 10 == 0:
             R.log(f"  eval: {i + 1}/{len(maps)} maps ({time.time() - t0:.0f}s)")
     return R.read_jsonl(out_path)
@@ -497,4 +511,89 @@ def decide(C, st=STAT2):
         r = sel("rgnn_cnn", B)
         per[B] = dict(n_win=int(win(r).sum()), n_worse=int(worse(r).sum()), n_dens=len(r))
     out["Q3_refine"] = dict(pass_=bool(all(v["n_win"] >= 2 and v["n_worse"] == 0 for v in per.values())), per=per)
+    return out
+
+
+# =====================================================================================
+# Confirmatory run (PLAN_gnn2_CONFIRM.md): test transmitters, checks, families, decision
+# =====================================================================================
+CONFIRM_FAMILIES = {
+    "primary": dict(pairs=[("rgnn_cnn", "cnn_feat"), ("rgnn_cnn", "cnn_idw"), ("rgnn_cnn", "cnn_refine"), ("rgnn_cnn", "cnn_refine_l")]),
+    "secondary_full": dict(pairs=[("rgnn_full", "cnn_feat"), ("rgnn_full", "rgnn_xmap")], ni_margin=5.0),
+    "context": dict(pairs=[("cnn_idw", "cnn_feat"), ("cnn_refine", "cnn_feat"), ("cnn_refine_l", "cnn_feat"), ("cnn_feat", "rk_side"),
+                           ("rgnn_cnn", "rk_side")]),
+}
+
+
+def test_txs(cfg, m, n=2, sim=None):
+    """n transmitters per test map with role gnn2test, none of which the study scored on that map (its 4 'test' transmitters)."""
+    used = set(R.pick_tx(cfg, m, cfg["n_tx_test"], "test"))
+    out = []
+    for t in R.pick_tx(cfg, m, n + len(used) + 4, "gnn2test"):
+        if t not in used and (R._STATE["data"] is None or R._STATE["data"].exists(m, t, sim or cfg["sim"])):
+            out.append(t)
+        if len(out) == n:
+            break
+    return out
+
+
+def hidden_pixel_check(arm, model, hp, cfg, ctxs, cnn=None, shift=50.0, atol=1e-4):
+    """Prediction must not change when the target values of unlabelled pixels change (they are never inputs)."""
+    worst = 0.0
+    for ctx in ctxs:
+        for ai, a in enumerate(cfg["alphas"]):
+            lab = R.make_lab(ctx, a, R.label_draw_rng(cfg, ctx.m, ctx.t, ai, 0, "hidden_check"), "random", min_labels=cfg["min_labels"])
+            y0 = predict(arm, model, hp, cfg, ctx, lab, cnn)
+            keep = ctx.y
+            yy = ctx.y.copy().ravel(); msk = np.ones(yy.size, bool); msk[lab.idx] = False; yy[msk] += shift
+            ctx.y = yy.reshape(keep.shape)
+            try:
+                y1 = predict(arm, model, hp, cfg, ctx, lab, cnn)
+            finally:
+                ctx.y = keep
+            worst = max(worst, float(np.abs(y1 - y0).max()))
+    return dict(arm=arm, max_abs_change_db=worst, passed=bool(worst <= atol))
+
+
+def shuffled_label_check(arm, model, hp, cfg, ctxs, cnn=None):
+    """Mean RMSE with the label values permuted across label positions vs with the true labels (must be worse)."""
+    real, shuf = [], []
+    for ctx in ctxs:
+        for ai, a in enumerate(cfg["alphas"]):
+            rng = R.label_draw_rng(cfg, ctx.m, ctx.t, ai, 0, "shuffle_check")
+            lab = R.make_lab(ctx, a, rng, "random", min_labels=cfg["min_labels"])
+            real.append(R.compute_metrics(ctx, lab, predict(arm, model, hp, cfg, ctx, lab, cnn))["rmse"])
+            labs = R.make_lab(ctx, a, R.label_draw_rng(cfg, ctx.m, ctx.t, ai, 0, "shuffle_check"), "random",
+                              label_mode="shuffle", min_labels=cfg["min_labels"])
+            shuf.append(R.compute_metrics(ctx, labs, predict(arm, model, hp, cfg, ctx, labs, cnn))["rmse"])
+    return dict(arm=arm, rmse_real=float(np.mean(real)), rmse_shuffled=float(np.mean(shuf)),
+                passed=bool(np.mean(shuf) > np.mean(real)))
+
+
+def confirm_contrasts(df, alphas, families=None, st=None):
+    fam = families or CONFIRM_FAMILIES
+    have = set(df["arm"])
+    fam = {k: dict(v, pairs=[p for p in v["pairs"] if p[0] in have and p[1] in have]) for k, v in fam.items()}
+    fam = {k: v for k, v in fam.items() if v["pairs"]}
+    return R.run_families(df, alphas, "rmse", fam, st or R.STAT, "rel", "confirmatory")
+
+
+def decide_confirm(C, st=None):
+    """PLAN_gnn2_CONFIRM.md section 4."""
+    a_ = (st or R.STAT)["alpha"]
+    win = lambda r: (r.p_holm < a_) & (r.gain_pct >= 2.0) & (r.ci_lo > 0)
+    worse = lambda r: (r.p_holm < a_) & (r.ci_hi < 0)
+    out = {}
+    P = C[C.family == "primary"]
+    if len(P):
+        per = {}
+        for B in ("cnn_feat", "cnn_idw", "cnn_refine", "cnn_refine_l"):
+            r = P[P.B == B]
+            per[B] = dict(n_win=int(win(r).sum()), n_worse=int(worse(r).sum()), n_dens=len(r))
+        out["primary"] = dict(POSITIVE=bool(len(per) == 4 and all(v["n_dens"] == 3 and v["n_win"] >= 2 and v["n_worse"] == 0
+                                                                    for v in per.values())), per=per)
+    S = C[(C.family == "secondary_full") & (C.B == "cnn_feat")]
+    if len(S):
+        out["secondary_full"] = dict(noninferior=bool((S.ci_lo > -5.0).sum() >= 2),
+                                     beats=bool(win(S).sum() >= 2 and worse(S).sum() == 0), n_dens=len(S))
     return out

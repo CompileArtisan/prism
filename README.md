@@ -403,6 +403,23 @@ Task definition used by the code (plan sections 3-6): labels are a fraction alph
 | Running the notebook with *Run All* | Every cell runs, so after section 5 the notebook moves straight on to section 6 if `RUN_TUNE_LEARNED = True`. Section 6 for four arms is hours long. | Set the flags first; use *Save & Run All* for long stages. With all later flags False the remaining cells are quick no-ops. |
 | Kaggle session type | An interactive session with a GPU attached counts GPU quota while running CPU-only stages (geometry, classical tuning). | Use a CPU session for stage D-style CPU work where possible, and *Save & Run All* for GPU stages. |
 
+### G. GNN v2 (`rmbench_gnn2.py`; Kaggle, run from the command line)
+
+Status: dev round done (2026-12-09), confirmatory run done (2026-12-10). No GitHub sync is used: the notebooks embed the module (and, for the confirmatory run, the frozen record) and check their sha256 at run time; results come back with `kaggle kernels output`.
+
+| Step | Command / file | Notes |
+|---|---|---|
+| Kaggle CLI | `uv tool install --with six kaggle` | `kaggle` 2.2.5 crashes without `six` |
+| Log in | `kaggle auth login` (browser OAuth, account `compileartisan`) | Credentials in `~/.kaggle/credentials.json`. When the login expires every call says "Authentication required" while the CLI still reports the old user; then run `kaggle auth login --force`. Check the browser is signed in to `compileartisan` first (the browser's account is the one that gets logged in) |
+| Smoke test | `python smoke_gnn2.py` | CPU, synthetic maps, about 5 min; needs `torch`, `numpy`, `scipy`, `pandas` |
+| Dev run | `rmbench_gnn2.ipynb` -> Kaggle `compileartisan/rmbench-gnn2` | push folder: notebook + `kernel-metadata.json` (T4, internet on, dataset `compileartisan/radiomapseer`, kernel source `compileartisan/rmbench-rms` for `cnn_weights_backup.zip`) |
+| Freeze | `python make_gnn2_notebooks.py freeze` | writes `results_gnn2_confirm/prereg_gnn2.json` + `.sha256`; commit and push before running |
+| Confirmatory notebooks | `python make_gnn2_notebooks.py notebooks`, then `kaggle kernels push -p kaggle_push/rmbench-gnn2-confirm` and `-p kaggle_push/rmbench-gnn2-full` | `kaggle_push/` is generated and not committed |
+| Watch | `kaggle kernels status <slug>`; live log `kaggle kernels logs -f <slug>` | without `-f` the log is empty until the run ends; the queue for a T4 took about 75 min once |
+| Results | `kaggle kernels output <slug> -p . --file-pattern '^results_gnn2_confirm/[^/]+\.(jsonl|csv|json)$'` | large weight downloads sometimes fail with an SSL error; retry per file |
+
+Measured costs (T4): geometry cache 11 min; `rgnn_cnn` 76 min, `rgnn_full` 70 min, `cnn_refine_l` 21 min, `cnn_refine` 14 min per seed (8 000 steps); dev run 3.0 GPU h, confirmatory runs 6.3 + 4.4 GPU h.
+
 ## Results
 
 ### Main sweep: DeepMIMO `i1_2p5` (run 2026-10-11)
@@ -1274,6 +1291,23 @@ cnn_refine_l                            1.459   1.105   0.962  1 930 721 + CNN
 
 **Primary: NOT POSITIVE.** `rgnn_cnn` wins against `cnn_feat`, `cnn_idw` and `cnn_refine` at 3 of 3 densities but is significantly worse than `cnn_refine_l` at 3 of 3 (-5.3 / -11.1 / -14.8%). **Secondary: `rgnn_full` non-inferior to `cnn_feat`** (-3.2 / -0.4 / +2.7%), +32-33% over `rgnn_xmap`. What this supports: the study's GNN deficit was a receptive-field problem, and a whole-map GNN matches a 100x larger CNN; what it does not support: that message passing is the best way to correct the CNN (a bigger CNN refiner is better). Full numbers: `PLAN_gnn2_CONFIRM.md` section 8.
 
+#### Where the positive-GNN claim stands (2026-12-10)
+
+| Claim | Status | Evidence |
+|---|---|---|
+| Cross-map GNNs beat the strongest classical method (`rk_side`) | **Confirmed** (RadioMapSeer study, primary) | `rgnn_xmap` +9.6 / +12.0 / +11.4%, 99 test maps |
+| A whole-map GNN matches a CNN with 1% of its parameters | **Confirmed as non-inferiority** (GNN v2, pre-declared secondary) | `rgnn_full` vs `cnn_feat` -3.2 / -0.4 / +2.7%, CI lower bound > -5% at 3 of 3 densities; wins only at 5% labels |
+| The study's 36-70% GNN deficit was a receptive-field problem | **Confirmed** (GNN v2, secondary) | `rgnn_full` vs `rgnn_xmap` +32-33%, better on every test map |
+| A GNN refiner improves the CNN | **Individually significant contrasts, but the pre-declared primary rule failed** | `rgnn_cnn` vs `cnn_feat` +10.6 / +13.9 / +16.7%, vs same-size `cnn_refine` +3.6 / +3.6 / +4.3%; vs `cnn_refine_l` -5.3 / -11.1 / -14.8%. Any report of the first two must lead with the third |
+| GNNs are the best architecture for this task | **Not supported** | the 1.9 M-parameter CNN refiner `cnn_refine_l` is the best model tested (1.459 / 1.105 / 0.962 dB) |
+| Any of this holds on measured or ray-traced city data | **Not supported** | all GNN v2 results are on simulated DPM maps with random labels; the city study's positive result is still NO |
+
+What to state with the non-inferiority result: the saving is in **parameters, not compute**. `rgnn_full` trains in about 70 min per seed against about 20 min for the CNN, and infers in about 0.19 s per map against 0.03 s (T4).
+
+**Next experiment (not run; needs its own dev round and frozen plan).** Does a GNN refiner beat `cnn_refine_l` when both have similar capacity? Proposal: scale `rgnn_cnn` to about 2 M parameters (width and depth of the fine and coarse paths), dev round on the 88 val maps with `cnn_refine_l` as the comparator, then a frozen confirmatory run that scales the CNN refiner too (a fair comparison must scale both sides; the CNN refiner kept improving from 122 k to 1.9 M parameters). Cost estimate: about 3-4 GPU h for the dev round and 10-12 GPU h for a confirmatory run. The outcome is genuinely uncertain.
+
+**Test-map reuse ledger.** The 99 RadioMapSeer test maps have now been scored twice: by the study (4 transmitters per map, frozen plan `7af0fc51771d6ac9`) and by GNN v2 (2 different transmitters per map, frozen plan `a2b3abe93fa21218`). Each map has 74 transmitters that no analysis has scored. A further confirmatory round should use new transmitters on these maps and disclose the reuse; the maps themselves are no longer unseen by the researchers.
+
 ### UJI cross-layout runs (partial; descriptive only)
 
 Only part of this layer was available when this README was updated, and **none of it supports an inferential claim**:
@@ -1299,6 +1333,7 @@ Only part of this layer was available when this README was updated, and **none o
 - **`gcn_krig` at 30 labels** uses only 6 labeled points for early stopping; its loss to IDW there may reflect noisy selection (not tested).
 - **Not tested:** kriging with the true AP position known (SOD ships AP coordinates) and, outside the RadioMapSeer study, any deep radio-map baseline (a RadioUNet-style model; in the RadioMapSeer study both CNN arms were confirmatorily tested: they beat every GNN and classical arm there, on simulated maps). Gradient boosting is covered only by `gb_geo` in round 3 (geometric features, real Wi-Fi). State its tuning budget next to any claim about it, because a 18–33% loss at low density will look under-tuned to a reviewer. The narrowband channel shape is unverified; the `i3_60` slug loads in DeepMIMO 4.0.5 (2 transmitters, 99% LOS, path-power target) as of the dense run.
 - **Round-3 hypotheses were also chosen after earlier output,** and all its primaries are NOT SUPPORTED. Round-3 gains over IDW and kriging in Figure 1 and the tables above are descriptive. Do not relabel the primaries by restricting to densities or splits that look best.
+- **GNN v2 (RadioMapSeer) is simulated and reuses test maps.** All GNN v2 results are on DPM simulations with uniformly random labels; the test maps had been scored once by the study (other transmitters) before the GNN v2 confirmatory run, and the GNN v2 settings were chosen by reasoning about the study's test results (disclosed in both plans). The `cnn_feat` weights are post-hoc retrains of the study's lost confirmatory weights.
 - **Six buildings** remain the weakest point for real-data inference; adding buildings (Tampere, UTSIndoorLoc, MallIndoorLoc) is the most valuable next step.
 - **Round-4 limits.** The data are the round-3 units (fresh test salt and replicate ids, not fresh buildings). The training-free-kriging claim comes from secondary contrasts; only the learning-vs-untrained contrast was the primary, and it was not established. Do not describe round 4 as showing that learning helps, or relabel the primary using the cells that look best (random split at 20 labels, +1.0%, Holm p = 0.19).
 - **Round-5 limits.** The planted signal is artificial and its strength (amplitude) is a free knob; the only winning amplitude is the top of the grid. The D0 diagnostic failed (corr −0.19, linear R² 0.73), Stage 1 passed through the ungated arms only, and the comparator set had no nonlinear within-map model. The round-5 fresh layouts (seed 21) are no longer untouched. The v3 failure and the v4 design were chosen after seeing earlier output (listed in the prereg files).

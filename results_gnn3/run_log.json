@@ -1,0 +1,38 @@
+{
+ "started_utc": "2026-12-10 19:28:42",
+ "notes": [],
+ "module_sha256": "cb742c37f6cbd8deea4e1ebcef5da1375d5ab24da7adde51e13dffdc1ea348fa",
+ "decision": {
+  "rgnn_unet": {
+   "pass_": true,
+   "per": {
+    "cnn_refine_l": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3
+    },
+    "cnn_refine_xl": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3
+    }
+   }
+  },
+  "rgnn_cnn_l": {
+   "pass_": false,
+   "per": {
+    "cnn_refine_l": {
+     "n_win": 0,
+     "n_worse": 3,
+     "n_dens": 3
+    },
+    "cnn_refine_xl": {
+     "n_win": 0,
+     "n_worse": 3,
+     "n_dens": 3
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-11 00:10:41"
+}

@@ -45,3 +45,28 @@ What happens next:
 - This round is chosen after a failed confirmatory primary. The architectures were picked by reasoning about that result (GNN v2 beat the same-size CNN refiner, lost to the larger one), not by search.
 - The eval maps and transmitters were already used for the GNN v2 dev round; the test maps have been scored twice (README test-map ledger). A confirmatory run will use transmitters never scored on the test maps.
 - `rgnn_cnn_l` is smaller than `cnn_refine_l` because width 256 does not fit in T4 memory at batch 2; a pass for it would be against larger controls.
+
+---
+
+## 6. Results (run 2026-12-10/11, Kaggle `compileartisan/rmbench-gnn3-dev` version 1; added after the run)
+
+Tesla T4, 19:28-00:10 UTC (4.7 GPU h). No fallback (batch 2 for all arms, `notes` empty); every arm trained the full 8 000 steps (`cnn_refine_l` 21 min, `cnn_refine_xl` 26 min, `rgnn_unet` 87 min, `rgnn_cnn_l` 128 min). Module sha256 `cb742c37f6cbd8de`. Files: `results_gnn3/`.
+
+**Mean RMSE (dB), 88 eval maps, seed 0:**
+
+| Arm | Params | 0.5% | 2% | 5% |
+|---|---|---|---|---|
+| `cnn_feat` | 10.9 M | 1.636 | 1.369 | 1.277 |
+| `cnn_idw` | - | 1.677 | 1.407 | 1.302 |
+| `rgnn_cnn` (GNN v2) | 108 865 | 1.461 | 1.185 | 1.079 |
+| `rgnn_cnn_l` | 557 185 | 1.438 | 1.163 | 1.061 |
+| `cnn_refine_l` | 1 930 721 | 1.411 | 1.084 | 0.950 |
+| `cnn_refine_xl` | 3 014 361 | 1.387 | 1.054 | 0.918 |
+| `rgnn_unet` | 2 041 634 | **1.339** | **1.018** | **0.886** |
+
+**Decision (section 4):**
+- **`rgnn_unet` passes.** vs `cnn_refine_l` +5.2 / +6.1 / +6.8% (CI lower bounds 4.7 / 5.7 / 6.3), vs `cnn_refine_xl` +3.5 / +3.3 / +3.4% (CI lower bounds 3.0 / 2.9 / 2.9); p_holm < 0.001; better on 99-100% / 94-99% of maps.
+- **`rgnn_cnn_l` fails.** vs `cnn_refine_l` -1.6 / -7.1 / -11.1%, vs `cnn_refine_xl` -3.5 / -10.2 / -15.1%, significantly worse everywhere.
+- Context: CNN scaling continues (`cnn_refine_xl` vs `cnn_refine_l` +1.8 / +2.8 / +3.5%); GNN scaling helps little (`rgnn_cnn_l` vs `rgnn_cnn` +1.7 / +1.9 / +1.8% for 5x the parameters and 1.7x the time); `rgnn_unet` vs `cnn_feat` +18.5 / +25.7 / +30.5%.
+
+**Reading.** A graph head on top of a U-Net refiner beats U-Net refiners with up to 1.5x its parameters; a GNN alone does not scale like a U-Net. Next per section 4: a frozen confirmatory plan for `rgnn_unet` (`PLAN_gnn3_CONFIRM.md`), with an added ablation (`unet_attn`: the same U-Net plus label attention only, no graph message passing) to decide how the gain may be worded.

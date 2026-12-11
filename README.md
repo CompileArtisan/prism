@@ -20,9 +20,12 @@ The work ran in eight stages plus two partial runs, followed by three explorator
 | **Dense indoor run** (2026-10-21) | `dense_indoor_radiomap.ipynb` (+ `run_indoor_dense.py`) | Wall simulator (12 layouts x 6 transmitters, 1000 points each) and DeepMIMO `i1_2p5` (24 tx), `i2_28b` (1 tx), `i3_60` (2 tx) | Brief's dense setting (200+ labels): do GCN / GAT beat IDW and kriging at 50 / 100 / 200 / 300 labels on indoor layouts, with one common coverage metric (`bacc_q25`) |
 | **RadioMapSeer cross-map study** (plan frozen, sha256 `7af0fc51771d6ac9`; dev stage 2026-10-25/29; **confirmatory run done**) | `rmbench_rms.ipynb` (+ `rmbench_rms.py`, written by the notebook; `PLAN_radiomapseer_DRAFT.md`, `PLAN_radiomapseer_ADDENDUM_2026-10-27.md`, `KAGGLE_RUNBOOK_rms.md`, `kaggle_sync.py`) | RadioMapSeer DPM simulations: 701 building maps x 80 transmitters, 256x256 px at 1 m; 501 / 100 / 99 train / val / test maps (RadioUNet loader) | Do graph models trained **across many maps** beat `rk_side` on held-out maps at 0.5% / 2% / 5% label density? 30 contrasts in 6 families (24 in 5 in the original draft). **Result: the pre-declared positive GNN result is YES** (`rgnn_xmap` +9.6 / +12.0 / +11.4% vs `rk_side`), but plain CNNs beat the GNNs by 36-70% |
 | **GNN v2 on RadioMapSeer** (dev 2026-12-09; plan frozen, sha256 `a2b3abe93fa21218`; **confirmatory run done 2026-12-10**) | `rmbench_gnn2.ipynb`, `rmbench_gnn2_confirm.ipynb`, `rmbench_gnn2_full.ipynb` (+ `rmbench_gnn2.py`, `PLAN_gnn2_DEV.md`, `PLAN_gnn2_CONFIRM.md`, `make_gnn2_notebooks.py`) | Same RadioMapSeer data and training pool; 88 val maps (not the checkpoint maps), one new transmitter per map | Why do the GNNs lose to the CNN? Whole-map GNN with label attention and a coarse path (`rgnn_full`), and a GNN refiner on top of `cnn_feat` (`rgnn_cnn`) against a training-free and a learned CNN control. Dev (88 val maps): the GNN refiner beat the CNN and both controls. **Confirmatory (99 test maps, 3 seeds): positive result NO** (a 1.9 M-parameter CNN refiner beats the GNN refiner by 5-15%); the whole-map GNN is non-inferior to the CNN with 1% of its parameters |
+| **GNN v3 capacity round** (dev 2026-12-10/11; plan frozen, sha256 `a8245198ea844fad`; **confirmatory run in progress**) | `rmbench_gnn3_dev.ipynb`, `rmbench_gnn3_confirm.ipynb`, `rmbench_gnn3_ablation.ipynb` (+ `rmbench_gnn3.py`, `PLAN_gnn3_DEV.md`, `PLAN_gnn3_CONFIRM.md`, `make_gnn3_notebook.py`, `make_gnn3_confirm.py`) | Same data; 88 val maps (dev), 99 test maps with transmitters never scored before (confirmatory) | Does a graph model beat a large CNN refiner when the CNN refiner is at least as large? **Dev: a U-Net refiner with a GNN head (`rgnn_unet`) beats CNN refiners with up to 1.5x its parameters; a scaled pure GNN does not.** Confirmatory result pending |
 | **UJI extension runs** (partial)             | `run_ext.py`                                             | UJIIndoorLoc, 15 / 30 / 60 labels, random and blocked, leave-one-building-out transfer                               | Real indoor cross-layout evidence for the M3 timeline. **Incomplete**: see the UJI section                                                                                                                                |
 
-## Current interpretation (updated 2026-12-10)
+## Current interpretation (updated 2026-12-11)
+
+**Update 2026-12-11 (GNN v3 capacity round; dev result, confirmatory run in progress): a GNN head on a CNN refiner beats CNN refiners up to 1.5x larger on val maps.** `rgnn_unet` (the 1.9 M-parameter U-Net refiner plus a GNN head with label attention and local + coarse message passing; 2.04 M parameters) beats `cnn_refine_l` (1.93 M) by 5.2 / 6.1 / 6.8% and `cnn_refine_xl` (3.01 M) by 3.5 / 3.3 / 3.4% at 0.5% / 2% / 5% labels on 88 val maps (seed 0; 1.339 / 1.018 / 0.886 dB), better on 94-100% of maps; a pure GNN refiner scaled to 557 k parameters is 2-15% worse than both. The frozen confirmatory run (3 seeds, 99 test maps, 2 never-scored transmitters per map, plus an ablation without graph message passing) is running; until it reports, this is a dev result. See [GNN v3](#gnn-v3-capacity-round-dev-2026-12-1011-confirmatory-in-progress).
 
 **Update 2026-12-10 (GNN v2, confirmatory run done): a whole-map GNN now matches the CNN on held-out RadioMapSeer maps, but a GNN refiner does not beat a large CNN refiner (the pre-declared positive result is NO).** The study's GNNs saw about 20 px around each pixel (64x64 tiles, small radius). `rgnn_full` (whole-map graph, attention to the 8 nearest labels at any distance with line-of-sight edge features, coarse 8x8-cell path; 109 k parameters) is 32-33% better than `rgnn_xmap` on the 99 test maps and non-inferior to `cnn_feat` (10.9 M parameters): -3.2% / -0.4% / +2.7% at 0.5% / 2% / 5% labels. The primary test, `rgnn_cnn` (the same GNN refining `cnn_feat`), beats `cnn_feat` by 10.6-16.7%, a training-free correction by 18-26% and a same-size U-Net refiner by 3.6-4.3%, but a large U-Net refiner (1.9 M parameters) beats it by 5.3 / 11.1 / 14.8%. So learning a correction of the CNN helps, and a bigger CNN does it best. Frozen plan `PLAN_gnn2_CONFIRM.md` (record sha256 `a2b3abe93fa21218`, committed before the run); see [GNN v2 on RadioMapSeer](#gnn-v2-on-radiomapseer-dev-2026-12-09-confirmatory-2026-12-10).
 
@@ -93,6 +96,8 @@ Use the saved raw outputs to verify every number before quoting it. Some long ta
 
 34. **GNN v2, confirmatory run (99 test maps, 3 seeds, plan frozen before the run): the pre-declared positive result is NO; the whole-map GNN is non-inferior to the CNN.** `rgnn_cnn` beats `cnn_feat` (+10.6 / +13.9 / +16.7%), `cnn_idw` (+18.2 / +24.2 / +26.5%) and the same-size `cnn_refine` (+3.6 / +3.6 / +4.3%), but the large `cnn_refine_l` (1.9 M parameters) beats it at every density (-5.3 / -11.1 / -14.8%, worse on 93-98% of maps); test RMSE 1.538 / 1.229 / 1.107 dB vs 1.459 / 1.105 / 0.962. Secondary: `rgnn_full` vs `cnn_feat` -3.2 / -0.4 / +2.7% (non-inferior at the 5% margin at all densities; a win only at 5%), +32-33% vs `rgnn_xmap`. Both leak checks passed on real maps. Supersedes the dev-stage reading of item 33 for `rgnn_cnn`.
 
+35. **GNN v3 capacity round, dev (88 val maps, seed 0; rule fixed before the run): a GNN head on a CNN refiner beats larger CNN refiners; a GNN alone does not scale like a U-Net.** `rgnn_unet` (2.04 M) vs `cnn_refine_l` (1.93 M) +5.2 / +6.1 / +6.8%, vs `cnn_refine_xl` (3.01 M) +3.5 / +3.3 / +3.4% (CI lower bounds >= 2.9%, p_holm < 0.001). `rgnn_cnn_l` (557 k) vs the same two: -1.6 to -15.1%, significantly worse everywhere. CNN scaling continues (`cnn_refine_xl` vs `cnn_refine_l` +1.8 to +3.5%); GNN scaling helps little (`rgnn_cnn_l` vs `rgnn_cnn` +1.7 to +1.9% for 5x the parameters). Confirmatory run in progress (`PLAN_gnn3_CONFIRM.md`).
+
 Absolute differences are small compared with the noise of the targets, so always read percentages next to dB values. See [Limitations](#limitations).
 
 ![KGNN vs IDW across datasets and rounds](figures/fig1_kgnn_vs_idw_replication.png)
@@ -135,6 +140,8 @@ Absolute differences are small compared with the noise of the targets, so always
 | The GNNs are non-inferior (5% margin) to a RadioUNet-style CNN on RadioMapSeer | **No.** All 12 tests fail: the GNNs are 36-49% worse than `radiounet` (descriptive family) and 44-70% worse than `cnn_feat` (inferential family `deep_feat`) |
 | The GNN advantage over `rk_side` holds when the held-out pixels form a contiguous region (blocked sensitivity) | **`rgnn_xmap`: yes** (+6.9% / +7.1% / +7.9%, CIs above 5.7%). **`gnn_kim`: no** (-34.7% / -27.1% / -24.1%, significantly worse at all densities). Sensitivity run, not one of the 30 tests; CNN rows post hoc |
 | A whole-map GNN with label attention closes the gap to the CNN on RadioMapSeer (`rgnn_full`) | **Yes, non-inferior (confirmatory secondary, 99 test maps, 3 seeds):** -3.2 / -0.4 / +2.7% vs `cnn_feat` with 1% of its parameters; +32-33% vs `rgnn_xmap`. Not better than the CNN (a win at 1 of 3 densities) |
+| A GNN head on a CNN refiner beats CNN refiners with up to 1.5x its parameters (`rgnn_unet`) | **Dev result (88 val maps, one seed); confirmatory run in progress.** +5.2-6.8% vs `cnn_refine_l`, +3.3-3.5% vs `cnn_refine_xl`. Whether graph message passing matters beyond label attention is the pre-declared ablation |
+| A pure GNN refiner scales to beat large CNN refiners (`rgnn_cnn_l`) | **No (dev):** 2-15% worse than both CNN refiners at 557 k parameters |
 | A GNN refiner improves the CNN beyond a training-free and learned CNN controls (`rgnn_cnn`) | **No (confirmatory, 99 test maps, 3 seeds).** Beats `cnn_feat` (+11-17%), `cnn_idw` and the same-size `cnn_refine` (+3.6-4.3%), but a 1.9 M-parameter CNN refiner beats it by 5-15% |
 | Anything about 6G / mmWave / sub-THz | **Not supported** by these data |
 
@@ -192,6 +199,11 @@ Absolute differences are small compared with the noise of the targets, so always
 | `make_gnn2_notebooks.py` | Freezes the confirmatory record and generates `rmbench_gnn2_confirm.ipynb` / `rmbench_gnn2_full.ipynb` (Kaggle `compileartisan/rmbench-gnn2-confirm`, `-full`) |
 | `smoke_gnn2.py` | CPU smoke test of `rmbench_gnn2.py` on synthetic maps |
 | `results_gnn2_confirm/` | Confirmatory outputs: frozen record + sha256, per-stage eval JSONL, contrasts, RMSE tables, secondary metrics, model info, training histories, run logs |
+| `PLAN_gnn3_DEV.md`, `PLAN_gnn3_CONFIRM.md` | GNN v3 capacity round: dev plan + results (section 6); confirmatory plan (frozen before the run) |
+| `rmbench_gnn3.py` | GNN v3 module (imports `rmbench_rms` and `rmbench_gnn2` unchanged): `rgnn_unet` (U-Net + GNN head), `rgnn_cnn_l`, `cnn_refine_xl`, ablation `unet_attn`, never-scored test transmitters, checks, stage merge, decision rules |
+| `make_gnn3_notebook.py`, `make_gnn3_confirm.py` | Generate the GNN v3 dev notebook; freeze the confirmatory record, generate its two notebooks (`primary`, `ablation`) and build the merged report (`report`) |
+| `smoke_gnn3.py` | CPU smoke test of `rmbench_gnn3.py` on synthetic maps |
+| `results_gnn3/`, `results_gnn3_confirm/` | GNN v3 dev outputs; confirmatory frozen record (results added when the runs finish) |
 | `results_gnn2/` | GNN v2 dev outputs: `dev_eval.jsonl`, `dev_contrasts.csv`, `dev_rmse_table.csv`, `dev_secondary.csv`, `models_info.csv`, `train_hist.json`, `run_log.json`, `kaggle_run.log`, weights of the three new arms |
 | `diagnose_scene.py`, `diagnose_raster.py` | Geometry-only diagnostics that justified the true-face rasterisation and the 2 m roof cut (bounding-box share inside buildings; horizontal-face heights; ray-tracer settings). Write `scene_check_<slug>.png` and `raster_check_<slug>.png` |
 
@@ -417,6 +429,7 @@ Status: dev round done (2026-12-09), confirmatory run done (2026-12-10). No GitH
 | Confirmatory notebooks | `python make_gnn2_notebooks.py notebooks`, then `kaggle kernels push -p kaggle_push/rmbench-gnn2-confirm` and `-p kaggle_push/rmbench-gnn2-full` | `kaggle_push/` is generated and not committed |
 | Watch | `kaggle kernels status <slug>`; live log `kaggle kernels logs -f <slug>` | without `-f` the log is empty until the run ends; the queue for a T4 took about 75 min once |
 | Results | `kaggle kernels output <slug> -p . --file-pattern '^results_gnn2_confirm/[^/]+\.(jsonl|csv|json)$'` | large weight downloads sometimes fail with an SSL error; retry per file |
+| GNN v3 | `python smoke_gnn3.py`; dev: `python make_gnn3_notebook.py` then push `kaggle_push/rmbench-gnn3-dev`; confirmatory: `python make_gnn3_confirm.py freeze`, commit + push, `python make_gnn3_confirm.py notebooks`, push `kaggle_push/rmbench-gnn3-confirm` and `-ablation`, then after both finish download `results_gnn3_confirm/` from both and run `python make_gnn3_confirm.py report` | the two confirmatory notebooks can run at the same time (they did on 2026-12-11) |
 
 Measured costs (T4): geometry cache 11 min; `rgnn_cnn` 76 min, `rgnn_full` 70 min, `cnn_refine_l` 21 min, `cnn_refine` 14 min per seed (8 000 steps); dev run 3.0 GPU h, confirmatory runs 6.3 + 4.4 GPU h.
 
@@ -1304,9 +1317,32 @@ cnn_refine_l                            1.459   1.105   0.962  1 930 721 + CNN
 
 What to state with the non-inferiority result: the saving is in **parameters, not compute**. `rgnn_full` trains in about 70 min per seed against about 20 min for the CNN, and infers in about 0.19 s per map against 0.03 s (T4).
 
-**Next experiment (not run; needs its own dev round and frozen plan).** Does a GNN refiner beat `cnn_refine_l` when both have similar capacity? Proposal: scale `rgnn_cnn` to about 2 M parameters (width and depth of the fine and coarse paths), dev round on the 88 val maps with `cnn_refine_l` as the comparator, then a frozen confirmatory run that scales the CNN refiner too (a fair comparison must scale both sides; the CNN refiner kept improving from 122 k to 1.9 M parameters). Cost estimate: about 3-4 GPU h for the dev round and 10-12 GPU h for a confirmatory run. The outcome is genuinely uncertain.
+**Next experiment (run as GNN v3, see below).** Does a GNN refiner beat `cnn_refine_l` when both have similar capacity? Proposal: scale `rgnn_cnn` to about 2 M parameters (width and depth of the fine and coarse paths), dev round on the 88 val maps with `cnn_refine_l` as the comparator, then a frozen confirmatory run that scales the CNN refiner too (a fair comparison must scale both sides; the CNN refiner kept improving from 122 k to 1.9 M parameters). Cost estimate: about 3-4 GPU h for the dev round and 10-12 GPU h for a confirmatory run. The outcome is genuinely uncertain.
 
-**Test-map reuse ledger.** The 99 RadioMapSeer test maps have now been scored twice: by the study (4 transmitters per map, frozen plan `7af0fc51771d6ac9`) and by GNN v2 (2 different transmitters per map, frozen plan `a2b3abe93fa21218`). Each map has 74 transmitters that no analysis has scored. A further confirmatory round should use new transmitters on these maps and disclose the reuse; the maps themselves are no longer unseen by the researchers.
+**Test-map reuse ledger.** The 99 RadioMapSeer test maps have now been scored twice: by the study (4 transmitters per map, frozen plan `7af0fc51771d6ac9`) and by GNN v2 (2 different transmitters per map, frozen plan `a2b3abe93fa21218`). Each map had 74 transmitters that no analysis had scored; the GNN v3 confirmatory run uses 2 more per map (role `gnn3test`, frozen in `results_gnn3_confirm/prereg_gnn3.json`), leaving 72. A further confirmatory round should use new transmitters on these maps and disclose the reuse; the maps themselves are no longer unseen by the researchers.
+
+### GNN v3 capacity round (dev 2026-12-10/11, confirmatory in progress)
+
+**Why.** GNN v2's refiner lost to the 1.9 M-parameter CNN refiner. This round asks whether that was capacity, with every graph arm compared against CNN refiners at least as large (`PLAN_gnn3_DEV.md`, rule written before the run).
+
+**Dev run** (Kaggle `compileartisan/rmbench-gnn3-dev`, 4.7 GPU h; 88 val maps, the GNN v2 dev transmitters, 2 new label draws; seed 0; every arm refines `cnn_idw` on `cnn_feat` seed 0):
+
+```
+mean RMSE (dB), 88 eval maps         0.5%    2%      5%     params
+cnn_feat                             1.636   1.369   1.277  10.9 M
+cnn_idw                              1.677   1.407   1.302
+rgnn_cnn (GNN v2)                    1.461   1.185   1.079  108 865
+rgnn_cnn_l (scaled GNN refiner)      1.438   1.163   1.061  557 185
+cnn_refine_l (U-Net refiner)         1.411   1.084   0.950  1 930 721
+cnn_refine_xl (U-Net refiner)        1.387   1.054   0.918  3 014 361
+rgnn_unet (U-Net + GNN head)         1.339   1.018   0.886  2 041 634
+```
+
+- **`rgnn_unet` passes** (wins against both CNN refiners at 3 of 3 densities): vs `cnn_refine_l` +5.2 / +6.1 / +6.8%, vs `cnn_refine_xl` +3.5 / +3.3 / +3.4%, better on 99-100% / 94-99% of maps.
+- **`rgnn_cnn_l` fails**: significantly worse than both (-1.6 to -15.1%).
+- `rgnn_unet` = the `cnn_refine_l` U-Net whose last-layer features feed a GNN v2 head (label attention to the 8 nearest labels with line-of-sight edge features, 2 fine + 4 coarse message-passing layers); output = base + U-Net correction + GNN correction. Training time 87 min vs 21 / 26 min for the CNN refiners.
+
+**Confirmatory run (in progress, started 2026-12-11 10:19 UTC).** Plan `PLAN_gnn3_CONFIRM.md`, frozen record sha256 `a8245198ea844fad` (commit `5f868ad`, pushed before the run). `rgnn_unet` vs `cnn_refine_l` and `cnn_refine_xl`, 3 seeds (seed s refines `cnn_feat` seed s), 99 test maps, 2 transmitters per map never scored by any analysis, 3 draws per density; leak checks gate the scoring. Ablation `unet_attn` (the same U-Net + the same label attention, no graph message passing, 1.99 M parameters) decides the wording: "graph head" only if `rgnn_unet` also beats `unet_attn`. Two notebooks: `compileartisan/rmbench-gnn3-confirm` and `compileartisan/rmbench-gnn3-ablation`; merged report by `python make_gnn3_confirm.py report`. **Nothing in this paragraph is a result yet.**
 
 ### UJI cross-layout runs (partial; descriptive only)
 

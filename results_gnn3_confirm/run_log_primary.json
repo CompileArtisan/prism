@@ -1,0 +1,46 @@
+{
+ "stage": "primary",
+ "started_utc": "2026-12-11 10:44:01",
+ "notes": [],
+ "checks": [
+  {
+   "arm": "cnn_refine_l",
+   "max_abs_change_db": 3.0517578125e-05,
+   "passed": true
+  },
+  {
+   "arm": "cnn_refine_xl",
+   "max_abs_change_db": 3.0517578125e-05,
+   "passed": true
+  },
+  {
+   "arm": "rgnn_unet",
+   "max_abs_change_db": 6.103515625e-05,
+   "passed": true
+  },
+  {
+   "arm": "rgnn_unet",
+   "rmse_real": 1.1111562885896085,
+   "rmse_shuffled": 12.409367870041706,
+   "passed": true
+  }
+ ],
+ "decision": {
+  "primary": {
+   "POSITIVE": true,
+   "per": {
+    "cnn_refine_l": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3
+    },
+    "cnn_refine_xl": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3
+    }
+   }
+  }
+ },
+ "finished_utc": "2026-12-11 18:16:58"
+}

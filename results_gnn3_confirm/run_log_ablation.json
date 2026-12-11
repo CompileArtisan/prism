@@ -1,0 +1,13 @@
+{
+ "stage": "ablation",
+ "started_utc": "2026-12-11 10:20:26",
+ "notes": [],
+ "checks": [
+  {
+   "arm": "unet_attn",
+   "max_abs_change_db": 6.103515625e-05,
+   "passed": true
+  }
+ ],
+ "finished_utc": "2026-12-11 13:06:48"
+}

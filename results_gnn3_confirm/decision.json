@@ -1,0 +1,23 @@
+{
+ "primary": {
+  "POSITIVE": true,
+  "per": {
+   "cnn_refine_l": {
+    "n_win": 3,
+    "n_worse": 0,
+    "n_dens": 3
+   },
+   "cnn_refine_xl": {
+    "n_win": 3,
+    "n_worse": 0,
+    "n_dens": 3
+   }
+  }
+ },
+ "ablation": {
+  "graph_adds": true,
+  "n_win": 3,
+  "n_worse": 0,
+  "n_dens": 3
+ }
+}

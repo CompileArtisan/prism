@@ -1,0 +1,95 @@
+{
+ "started_utc": "2026-12-14 17:19:28",
+ "notes": [
+  "version 2: gate of version 1 failed as written (1.22e-4 > 1e-4 dB); diagnostic of PLAN section 5 applied"
+ ],
+ "module_sha256": "8fc14f37ef323401ff14894dfbbd88672b296f68748d7652db2f2206c141f315",
+ "module4b_sha256": "20b7c191c6041862ebd6a63d5630e9defd4a42407c55bd3d7931233fc9510104",
+ "checks": [
+  {
+   "arm": "rgnn_unet_long",
+   "layouts": [
+    "random",
+    "cluster",
+    "route",
+    "hole"
+   ],
+   "max_abs_change_db": 0.0001373291015625,
+   "passed": false,
+   "shift": 0.0
+  },
+  {
+   "arm": "rgnn_unet_long",
+   "layouts": [
+    "random",
+    "cluster",
+    "route",
+    "hole"
+   ],
+   "max_abs_change_db": 0.00014495849609375,
+   "passed": false,
+   "shift": 50.0
+  },
+  {
+   "arm": "rgnn_unet_long",
+   "layouts": [
+    "random",
+    "cluster",
+    "route",
+    "hole"
+   ],
+   "max_abs_change_db": 0.00018310546875,
+   "passed": false,
+   "shift": 500.0
+  }
+ ],
+ "diagnostic": {
+  "c0": 0.0001373291015625,
+  "c50": 0.00014495849609375,
+  "c500": 0.00018310546875,
+  "leak": false
+ },
+ "decision": {
+  "cluster": {
+   "pass_": true,
+   "n_win": 3,
+   "n_worse": 0,
+   "gains": [
+    3.62,
+    4.57,
+    4.85
+   ]
+  },
+  "hole": {
+   "pass_": false,
+   "n_win": 1,
+   "n_worse": 0,
+   "gains": [
+    6.17,
+    1.04,
+    1.65
+   ]
+  },
+  "random": {
+   "pass_": false,
+   "n_win": 0,
+   "n_worse": 2,
+   "gains": [
+    -3.15,
+    -2.61,
+    0.28
+   ]
+  },
+  "route": {
+   "pass_": true,
+   "n_win": 3,
+   "n_worse": 0,
+   "gains": [
+    3.12,
+    3.54,
+    3.96
+   ]
+  }
+ },
+ "finished_utc": "2026-12-14 17:49:52"
+}

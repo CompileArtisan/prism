@@ -1,0 +1,2 @@
+arm,seed,hp,steps_done,steps,params,train_sec,best_ckpt_val_rmse,base_ckpt_val_rmse
+rgnn_unet_long,0,"{'heads': 4, 'pool': 8, 'fine_r2': 4.5, 'coarse_r2': 8.0, 'k_lab': 8, 'seg_samples': 32, 'width': 64, 'n_local': 2, 'n_coarse': 4, 'ubase': 32, 'depth': 4, 'lr': 0.0005, 'wd': 1e-05, 'batch': 2}",26400,26400,2041634,16725.386176109314,0.9640895890775547,1.4679247317062005

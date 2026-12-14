@@ -1,0 +1,19 @@
+{
+ "started_utc": "2026-12-14 09:56:21",
+ "notes": [],
+ "module_sha256": "8fc14f37ef323401ff14894dfbbd88672b296f68748d7652db2f2206c141f315",
+ "module4b_sha256": "20b7c191c6041862ebd6a63d5630e9defd4a42407c55bd3d7931233fc9510104",
+ "checks": [
+  {
+   "arm": "rgnn_unet_long",
+   "layouts": [
+    "random",
+    "cluster",
+    "route",
+    "hole"
+   ],
+   "max_abs_change_db": 0.0001220703125,
+   "passed": false
+  }
+ ]
+}

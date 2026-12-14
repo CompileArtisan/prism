@@ -39,3 +39,14 @@ Expectation written before the run (for honesty, not a rule): `rgnn_unet_long` i
 - This round was chosen after seeing the GNN v4 result (the CNN gained 16-21% from longer training). The step count (26 400) and recipe are fixed by GNN v4, not tuned here.
 - The val maps, transmitters and label draws are the GNN v4 ones; all models were selected on the 12 checkpoint maps only.
 - One seed; T4 timing differences do not affect the steps.
+
+## 5. Deviation (2026-12-14, written before any evaluation number of this round was computed)
+
+Run 1 (`compileartisan/rmbench-gnn4b-dev` version 1) trained `rgnn_unet_long` for the full 26 400 steps (16 725 s = 4.6 h; best checkpoint val RMSE 0.964 dB vs 0.952 for `cnn_refine_xl_long`; these checkpoint-map numbers were seen), then stopped at the gate: the hidden-pixel check gave a maximum change of 1.22e-4 dB (limit 1e-4). The evaluation never ran. Outputs: `results_gnn4b/` (`run_log_v1.json`, `models_info.csv`, `train_hist.json`, `rmbench-gnn4b-dev_v1.log`; weights kept outside git, sha256 in `results_gnn4b/rgnn_unet_long_s0.sha256`).
+
+Why this looks like float rounding, not a leak: every hidden-pixel value recorded so far is an exact power of two (GNN v3 3.05e-5 = 2^-15 and 6.10e-5 = 2^-14; GNN v4 6.10e-5; this run 1.22e-4 = 2^-13), as expected from float32 rounding of outputs near -100 dB through a different reduction order, while a leak would give an arbitrary value that grows with the shift.
+
+Diagnostic, fixed here before it is run (version 2 of the same notebook; the trained weights are loaded, hash-checked, not retrained):
+- run the check for `rgnn_unet_long` under all 4 layouts with shift 0 (the same prediction twice: noise floor), 50 dB (as before) and 500 dB;
+- **leak** if the 500 dB change exceeds 1e-3 dB, or exceeds 4x the 50 dB change (a leak scales about 10x); otherwise the change is numerical noise, and the run continues to the evaluation exactly as in sections 2-3;
+- the result is reported either way, with the wording "gate failed as written (1.22e-4 > 1e-4 dB); diagnosed as float32 rounding by the rule above".

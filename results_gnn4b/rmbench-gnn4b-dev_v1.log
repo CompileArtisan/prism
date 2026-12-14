@@ -1,0 +1,139 @@
+[{"stream_name":"stderr","time":12.453315842,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.453372872,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.453379543,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.453383703,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.198825872,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.198866209,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.19887231,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.198877169,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":14.678837813,"data":"Cloning into '/tmp/prism'...\n"}
+,{"stream_name":"stderr","time":14.881221167,"data":"Cloning into '/tmp/prism'...\n"}
+,{"stream_name":"stderr","time":14.881246379,"data":"\n"}
+,{"stream_name":"stderr","time":14.88124988,"data":"Cloning into '/tmp/prism'...\n"}
+,{"stream_name":"stderr","time":36.931730373,"data":"Updating files:  57% (1079/1883)\rUpdating files:  58% (1093/1883)\rUpdating files:  59% (1111/1883)\rUpdating files:  60% (1130/1883)\rUpdating files:  61% (1149/1883)\rUpdating files:  62% (1168/1883)\rUpdating files:  57% (1079/1883)\rUpdating files:  58% (1093/1883)\rUpdating files:  59% (1111/1883)\rUpdating files:  60% (1130/1883)\rUpdating files:  61% (1149/1883)\rUpdating files:  62% (1168/1883)\r\n"}
+,{"stream_name":"stderr","time":37.196760859,"data":"Updating files:  57% (1079/1883)\rUpdating files:  58% (1093/1883)\rUpdating files:  59% (1111/1883)\rUpdating files:  60% (1130/1883)\rUpdating files:  61% (1149/1883)\rUpdating files:  62% (1168/1883)\rUpdating files:  63% (1187/1883)\rUpdating files:  64% (1206/1883)\rUpdating files:  65% (1224/1883)\rUpdating files:  63% (1187/1883)\rUpdating files:  64% (1206/1883)\rUpdating files:  65% (1224/1883)\r\n"}
+,{"stream_name":"stderr","time":37.587765313,"data":"Updating files:  63% (1187/1883)\rUpdating files:  64% (1206/1883)\rUpdating files:  65% (1224/1883)\rUpdating files:  66% (1243/1883)\rUpdating files:  67% (1262/1883)\rUpdating files:  68% (1281/1883)\rUpdating files:  69% (1300/1883)\rUpdating files:  70% (1319/1883)\rUpdating files:  71% (1337/1883)\rUpdating files:  72% (1356/1883)\rUpdating files:  73% (1375/1883)\rUpdating files:  74% (1394/1883)\rUpdating files:  75% (1413/1883)\rUpdating files:  76% (1432/1883)\rUpdating files:  77% (1450/1883)\rUpdating files:  78% (1469/1883)\rUpdating files:  79% (1488/1883)\rUpdating files:  80% (1507/1883)\rUpdating files:  81% (1526/1883)\rUpdating files:  82% (1545/1883)\rUpdating files:  83% (1563/1883)\rUpdating files:  84% (1582/1883)\rUpdating files:  85% (1601/1883)\rUpdating files:  86% (1620/1883)\rUpdating files:  87% (1639/1883)\rUpdating files:  88% (1658/1883)\rUpdating files:  89% (1676/1883)\rUpdating files:  66% (1243/1883)\rUpdating files:  67% (1262/1883)\rUpdating files:  68% (1281/1883)\rUpdating files:  69% (1300/1883)\rUpdating files:  70% (1319/1883)\rUpdating files:  71% (1337/1883)\rUpdating files:  72% (1356/1883)\rUpdating files:  73% (1375/1883)\rUpdating files:  74% (1394/1883)\rUpdating files:  75% (1413/1883)\rUpdating files:  76% (1432/1883)\rUpdating files:  77% (1450/1883)\rUpdating files:  78% (1469/1883)\rUpdating files:  79% (1488/1883)\rUpdating files:  80% (1507/1883)\rUpdating files:  81% (1526/1883)\rUpdating files:  82% (1545/1883)\rUpdating files:  83% (1563/1883)\rUpdating files:  84% (1582/1883)\rUpdating files:  85% (1601/1883)\rUpdating files:  86% (1620/1883)\rUpdating files:  87% (1639/1883)\rUpdating files:  88% (1658/1883)\rUpdating files:  89% (1676/1883)\r\n"}
+,{"stream_name":"stderr","time":37.878729594,"data":"Updating files:  66% (1243/1883)\rUpdating files:  67% (1262/1883)\rUpdating files:  68% (1281/1883)\rUpdating files:  69% (1300/1883)\rUpdating files:  70% (1319/1883)\rUpdating files:  71% (1337/1883)\rUpdating files:  72% (1356/1883)\rUpdating files:  73% (1375/1883)\rUpdating files:  74% (1394/1883)\rUpdating files:  75% (1413/1883)\rUpdating files:  76% (1432/1883)\rUpdating files:  77% (1450/1883)\rUpdating files:  78% (1469/1883)\rUpdating files:  79% (1488/1883)\rUpdating files:  80% (1507/1883)\rUpdating files:  81% (1526/1883)\rUpdating files:  82% (1545/1883)\rUpdating files:  83% (1563/1883)\rUpdating files:  84% (1582/1883)\rUpdating files:  85% (1601/1883)\rUpdating files:  86% (1620/1883)\rUpdating files:  87% (1639/1883)\rUpdating files:  88% (1658/1883)\rUpdating files:  89% (1676/1883)\rUpdating files:  90% (1695/1883)\rUpdating files:  90% (1713/1883)\rUpdating files:  91% (1714/1883)\rUpdating files:  92% (1733/1883)\rUpdating files:  93% (1752/1883)\rUpdating files:  94% (1771/1883)\rUpdating files:  90% (1695/1883)\rUpdating files:  90% (1713/1883)\rUpdating files:  91% (1714/1883)\rUpdating files:  92% (1733/1883)\rUpdating files:  93% (1752/1883)\rUpdating files:  94% (1771/1883)\r\n"}
+,{"stream_name":"stderr","time":38.112078372,"data":"Updating files:  90% (1695/1883)\rUpdating files:  90% (1713/1883)\rUpdating files:  91% (1714/1883)\rUpdating files:  92% (1733/1883)\rUpdating files:  93% (1752/1883)\rUpdating files:  94% (1771/1883)\rUpdating files:  95% (1789/1883)\rUpdating files:  96% (1808/1883)\rUpdating files:  97% (1827/1883)\rUpdating files:  95% (1789/1883)\rUpdating files:  96% (1808/1883)\rUpdating files:  97% (1827/1883)\r\n"}
+,{"stream_name":"stderr","time":38.428038997,"data":"Updating files:  95% (1789/1883)\rUpdating files:  96% (1808/1883)\rUpdating files:  97% (1827/1883)\rUpdating files:  98% (1846/1883)\rUpdating files:  99% (1865/1883)\rUpdating files: 100% (1883/1883)\rUpdating files: 100% (1883/1883), done.\n"}
+,{"stream_name":"stderr","time":38.452945359,"data":"Cloning into '/tmp/RadioUNet'...\n"}
+,{"stream_name":"stderr","time":38.615890992,"data":"Updating files:  98% (1846/1883)\rUpdating files:  99% (1865/1883)\rUpdating files: 100% (1883/1883)\rUpdating files: 100% (1883/1883), done.\n"}
+,{"stream_name":"stderr","time":38.615917609,"data":"Cloning into '/tmp/RadioUNet'...\n"}
+,{"stream_name":"stderr","time":38.615923356,"data":"\n"}
+,{"stream_name":"stderr","time":38.616468902,"data":"Updating files:  98% (1846/1883)\rUpdating files:  99% (1865/1883)\rUpdating files: 100% (1883/1883)\rUpdating files: 100% (1883/1883), done.\n"}
+,{"stream_name":"stderr","time":38.616478223,"data":"Cloning into '/tmp/RadioUNet'...\n"}
+,{"stream_name":"stdout","time":38.653199392,"data":"prism commit: cf20342fbe973ea739f239e0f2759ba41db91b7a\n"}
+,{"stream_name":"stdout","time":75.524399115,"data":"DATA_ROOT = /kaggle/input/datasets/compileartisan/radiomapseer | weights: /kaggle/input/datasets/compileartisan/prism-gnn4-weights ['cnn_feat_s0.pt', 'cnn_feat_s1.pt', 'cnn_feat_s2.pt', 'cnn_refine_l_s0.pt', 'cnn_refine_l_s1.pt', 'cnn_refine_l_s2.pt', 'cnn_refine_xl_long_s0.pt', 'cnn_refine_xl_s0.pt', 'cnn_refine_xl_s1.pt', 'cnn_refine_xl_s2.pt', 'rgnn_unet_s0.pt', 'rgnn_unet_s1.pt', 'rgnn_unet_s2.pt', 'unet_attn_s0.pt', 'unet_attn_s1.pt', 'unet_attn_s2.pt'] | cpus: 4\n"}
+,{"stream_name":"stdout","time":75.541424625,"data":"Writing rmbench_gnn4.py\n"}
+,{"stream_name":"stdout","time":75.554155452,"data":"Writing rmbench_gnn4b.py\n"}
+,{"stream_name":"stdout","time":90.946997549,"data":"device cuda Tesla T4 | layouts ('random', 'cluster', 'route', 'hole') {'n_clusters': 4, 'cover': 4, 'n_routes': 3, 'route_cover': 1, 'hole': 96, 'min_hole_test': 400, 'max_tries': 50}\n"}
+,{"stream_name":"stdout","time":246.681252145,"data":"09:58:56 geometry 100/601 maps (153s)\n"}
+,{"stream_name":"stdout","time":373.636629825,"data":"10:01:03 geometry 200/601 maps (280s)\n"}
+,{"stream_name":"stdout","time":501.572862955,"data":"10:03:11 geometry 300/601 maps (408s)\n"}
+,{"stream_name":"stdout","time":629.33260194,"data":"10:05:19 geometry 400/601 maps (536s)\n"}
+,{"stream_name":"stdout","time":771.400952913,"data":"10:07:41 geometry 500/601 maps (678s)\n"}
+,{"stream_name":"stdout","time":777.381431493,"data":"10:07:47 geometry 600/601 maps (684s)\n"}
+,{"stream_name":"stdout","time":785.333059731,"data":"geometry done in 11.5 min\n"}
+,{"stream_name":"stdout","time":806.728059976,"data":"cnn_refine_xl: ckpt-map RMSE 1.1589 dB\n"}
+,{"stream_name":"stdout","time":813.089200444,"data":"rgnn_unet: ckpt-map RMSE 1.1155 dB\n"}
+,{"stream_name":"stdout","time":815.395838312,"data":"cnn_refine_xl_long: ckpt-map RMSE 0.9516 dB\n"}
+,{"stream_name":"stdout","time":821.426692258,"data":"10:08:31   rgnn_unet step 0 (base only) val_rmse 1.468 dB\n"}
+,{"stream_name":"stdout","time":1136.297257447,"data":"10:13:46   rgnn_unet step 500/26400 val_rmse 1.410 dB (best 1.410)\n"}
+,{"stream_name":"stdout","time":1454.406306367,"data":"10:19:04   rgnn_unet step 1000/26400 val_rmse 1.331 dB (best 1.331)\n"}
+,{"stream_name":"stdout","time":1770.66866243,"data":"10:24:20   rgnn_unet step 1500/26400 val_rmse 1.341 dB (best 1.331)\n"}
+,{"stream_name":"stdout","time":2079.009077675,"data":"10:29:29   rgnn_unet step 2000/26400 loss 0.0143 (1264s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":2085.270944982,"data":"10:29:35   rgnn_unet step 2000/26400 val_rmse 1.256 dB (best 1.256)\n"}
+,{"stream_name":"stdout","time":2402.14153653,"data":"10:34:52   rgnn_unet step 2500/26400 val_rmse 1.246 dB (best 1.246)\n"}
+,{"stream_name":"stdout","time":2716.21553131,"data":"10:40:06   rgnn_unet step 3000/26400 val_rmse 1.222 dB (best 1.222)\n"}
+,{"stream_name":"stdout","time":3033.135202602,"data":"10:45:23   rgnn_unet step 3500/26400 val_rmse 1.194 dB (best 1.194)\n"}
+,{"stream_name":"stdout","time":3345.481873475,"data":"10:50:35   rgnn_unet step 4000/26400 loss 0.0081 (2530s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":3351.731464284,"data":"10:50:41   rgnn_unet step 4000/26400 val_rmse 1.199 dB (best 1.194)\n"}
+,{"stream_name":"stdout","time":3666.607256625,"data":"10:55:56   rgnn_unet step 4500/26400 val_rmse 1.158 dB (best 1.158)\n"}
+,{"stream_name":"stdout","time":3981.621051226,"data":"11:01:11   rgnn_unet step 5000/26400 val_rmse 1.145 dB (best 1.145)\n"}
+,{"stream_name":"stdout","time":4298.389202166,"data":"11:06:28   rgnn_unet step 5500/26400 val_rmse 1.125 dB (best 1.125)\n"}
+,{"stream_name":"stdout","time":4608.757847514,"data":"11:11:38   rgnn_unet step 6000/26400 loss 0.0096 (3793s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":4615.022498771,"data":"11:11:45   rgnn_unet step 6000/26400 val_rmse 1.141 dB (best 1.125)\n"}
+,{"stream_name":"stdout","time":4931.897611596,"data":"11:17:02   rgnn_unet step 6500/26400 val_rmse 1.117 dB (best 1.117)\n"}
+,{"stream_name":"stdout","time":5248.356452376,"data":"11:22:18   rgnn_unet step 7000/26400 val_rmse 1.118 dB (best 1.117)\n"}
+,{"stream_name":"stdout","time":5566.10458917,"data":"11:27:36   rgnn_unet step 7500/26400 val_rmse 1.110 dB (best 1.110)\n"}
+,{"stream_name":"stdout","time":5876.628087401,"data":"11:32:46   rgnn_unet step 8000/26400 loss 0.0082 (5061s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":5882.890211829,"data":"11:32:53   rgnn_unet step 8000/26400 val_rmse 1.098 dB (best 1.098)\n"}
+,{"stream_name":"stdout","time":6200.403818669,"data":"11:38:10   rgnn_unet step 8500/26400 val_rmse 1.077 dB (best 1.077)\n"}
+,{"stream_name":"stdout","time":6514.821146824,"data":"11:43:24   rgnn_unet step 9000/26400 val_rmse 1.083 dB (best 1.077)\n"}
+,{"stream_name":"stdout","time":6830.8768784,"data":"11:48:41   rgnn_unet step 9500/26400 val_rmse 1.064 dB (best 1.064)\n"}
+,{"stream_name":"stdout","time":7141.778544362,"data":"11:53:51   rgnn_unet step 10000/26400 loss 0.0216 (6326s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":7148.042743462,"data":"11:53:58   rgnn_unet step 10000/26400 val_rmse 1.060 dB (best 1.060)\n"}
+,{"stream_name":"stdout","time":7463.763808385,"data":"11:59:13   rgnn_unet step 10500/26400 val_rmse 1.044 dB (best 1.044)\n"}
+,{"stream_name":"stdout","time":7780.857607519,"data":"12:04:31   rgnn_unet step 11000/26400 val_rmse 1.043 dB (best 1.043)\n"}
+,{"stream_name":"stdout","time":8098.091052572,"data":"12:09:48   rgnn_unet step 11500/26400 val_rmse 1.035 dB (best 1.035)\n"}
+,{"stream_name":"stdout","time":8407.221908286,"data":"12:14:57   rgnn_unet step 12000/26400 loss 0.0110 (7592s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":8413.476771001,"data":"12:15:03   rgnn_unet step 12000/26400 val_rmse 1.040 dB (best 1.035)\n"}
+,{"stream_name":"stdout","time":8730.79845824,"data":"12:20:20   rgnn_unet step 12500/26400 val_rmse 1.046 dB (best 1.035)\n"}
+,{"stream_name":"stdout","time":9047.568599906,"data":"12:25:37   rgnn_unet step 13000/26400 val_rmse 1.037 dB (best 1.035)\n"}
+,{"stream_name":"stdout","time":9363.48065125,"data":"12:30:53   rgnn_unet step 13500/26400 val_rmse 1.037 dB (best 1.035)\n"}
+,{"stream_name":"stdout","time":9673.130526868,"data":"12:36:03   rgnn_unet step 14000/26400 loss 0.0159 (8858s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":9679.380598756,"data":"12:36:09   rgnn_unet step 14000/26400 val_rmse 1.015 dB (best 1.015)\n"}
+,{"stream_name":"stdout","time":9995.200235474,"data":"12:41:25   rgnn_unet step 14500/26400 val_rmse 1.020 dB (best 1.015)\n"}
+,{"stream_name":"stdout","time":10311.176844014,"data":"12:46:41   rgnn_unet step 15000/26400 val_rmse 1.027 dB (best 1.015)\n"}
+,{"stream_name":"stdout","time":10629.077806693,"data":"12:51:59   rgnn_unet step 15500/26400 val_rmse 1.004 dB (best 1.004)\n"}
+,{"stream_name":"stdout","time":10939.425123018,"data":"12:57:09   rgnn_unet step 16000/26400 loss 0.0059 (10124s, peak 6.1 GiB)\n"}
+,{"stream_name":"stdout","time":10945.696082182,"data":"12:57:15   rgnn_unet step 16000/26400 val_rmse 0.994 dB (best 0.994)\n"}
+,{"stream_name":"stdout","time":11261.708377515,"data":"13:02:31   rgnn_unet step 16500/26400 val_rmse 1.003 dB (best 0.994)\n"}
+,{"stream_name":"stdout","time":11578.182869946,"data":"13:07:48   rgnn_unet step 17000/26400 val_rmse 0.984 dB (best 0.984)\n"}
+,{"stream_name":"stdout","time":11893.298659067,"data":"13:13:03   rgnn_unet step 17500/26400 val_rmse 0.999 dB (best 0.984)\n"}
+,{"stream_name":"stdout","time":12203.655114213,"data":"13:18:13   rgnn_unet step 18000/26400 loss 0.0075 (11388s, peak 6.2 GiB)\n"}
+,{"stream_name":"stdout","time":12209.896638453,"data":"13:18:20   rgnn_unet step 18000/26400 val_rmse 0.985 dB (best 0.984)\n"}
+,{"stream_name":"stdout","time":12526.657051297,"data":"13:23:36   rgnn_unet step 18500/26400 val_rmse 1.000 dB (best 0.984)\n"}
+,{"stream_name":"stdout","time":12844.389317488,"data":"13:28:54   rgnn_unet step 19000/26400 val_rmse 0.986 dB (best 0.984)\n"}
+,{"stream_name":"stdout","time":13160.696232214,"data":"13:34:10   rgnn_unet step 19500/26400 val_rmse 0.977 dB (best 0.977)\n"}
+,{"stream_name":"stdout","time":13471.17422047,"data":"13:39:21   rgnn_unet step 20000/26400 loss 0.0055 (12656s, peak 6.2 GiB)\n"}
+,{"stream_name":"stdout","time":13477.464440769,"data":"13:39:27   rgnn_unet step 20000/26400 val_rmse 0.979 dB (best 0.977)\n"}
+,{"stream_name":"stdout","time":13794.744902643,"data":"13:44:44   rgnn_unet step 20500/26400 val_rmse 0.978 dB (best 0.977)\n"}
+,{"stream_name":"stdout","time":14111.567043618,"data":"13:50:01   rgnn_unet step 21000/26400 val_rmse 0.975 dB (best 0.975)\n"}
+,{"stream_name":"stdout","time":14428.874671282,"data":"13:55:19   rgnn_unet step 21500/26400 val_rmse 0.970 dB (best 0.970)\n"}
+,{"stream_name":"stdout","time":14740.881622034,"data":"14:00:31   rgnn_unet step 22000/26400 loss 0.0062 (13925s, peak 6.2 GiB)\n"}
+,{"stream_name":"stdout","time":14747.187234737,"data":"14:00:37   rgnn_unet step 22000/26400 val_rmse 0.968 dB (best 0.968)\n"}
+,{"stream_name":"stdout","time":15063.296547301,"data":"14:05:53   rgnn_unet step 22500/26400 val_rmse 0.968 dB (best 0.968)\n"}
+,{"stream_name":"stdout","time":15378.85610363,"data":"14:11:09   rgnn_unet step 23000/26400 val_rmse 0.966 dB (best 0.966)\n"}
+,{"stream_name":"stdout","time":15696.684691911,"data":"14:16:26   rgnn_unet step 23500/26400 val_rmse 0.967 dB (best 0.966)\n"}
+,{"stream_name":"stdout","time":16009.001644388,"data":"14:21:39   rgnn_unet step 24000/26400 loss 0.0049 (15194s, peak 6.2 GiB)\n"}
+,{"stream_name":"stdout","time":16015.294108268,"data":"14:21:45   rgnn_unet step 24000/26400 val_rmse 0.967 dB (best 0.966)\n"}
+,{"stream_name":"stdout","time":16334.80054697,"data":"14:27:04   rgnn_unet step 24500/26400 val_rmse 0.966 dB (best 0.966)\n"}
+,{"stream_name":"stdout","time":16652.207378739,"data":"14:32:22   rgnn_unet step 25000/26400 val_rmse 0.965 dB (best 0.965)\n"}
+,{"stream_name":"stdout","time":16970.466647875,"data":"14:37:40   rgnn_unet step 25500/26400 val_rmse 0.964 dB (best 0.964)\n"}
+,{"stream_name":"stdout","time":17280.995667171,"data":"14:42:51   rgnn_unet step 26000/26400 loss 0.0092 (16466s, peak 6.2 GiB)\n"}
+,{"stream_name":"stdout","time":17287.251968784,"data":"14:42:57   rgnn_unet step 26000/26400 val_rmse 0.964 dB (best 0.964)\n"}
+,{"stream_name":"stdout","time":17540.8400933,"data":"14:47:11   rgnn_unet step 26400/26400 val_rmse 0.964 dB (best 0.964)\n"}
+,{"stream_name":"stdout","time":17540.913784601,"data":"{'arm': 'rgnn_unet_long', 'seed': 0, 'steps_done': 26400, 'steps': 26400, 'params': 2041634, 'train_sec': 16725.386176109314, 'best_ckpt_val_rmse': 0.9640895890775547, 'base_ckpt_val_rmse': 1.4679247317062005}\n"}
+,{"stream_name":"stdout","time":17590.983797193,"data":"{'arm': 'rgnn_unet_long', 'layouts': ['random', 'cluster', 'route', 'hole'], 'max_abs_change_db': 0.0001220703125, 'passed': False}\n"}
+,{"stream_name":"stderr","time":17593.922083775,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":17593.922843183,"data":"  File \"\u003cstring\u003e\", line 1, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":17593.922865899,"data":"    import sys;import papermill as pm;pm.execute_notebook(\"__notebook__.ipynb\",\"__notebook__.ipynb\",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)\n"}
+,{"stream_name":"stderr","time":17593.92287247,"data":"                                      ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17593.922876429,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 131, in execute_notebook\n"}
+,{"stream_name":"stderr","time":17593.922880207,"data":"    raise_for_execution_errors(nb, output_path)\n"}
+,{"stream_name":"stderr","time":17593.922883696,"data":"    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n"}
+,{"stream_name":"stderr","time":17593.922887107,"data":"  File \"/usr/local/lib/python3.13/dist-packages/papermill/execute.py\", line 251, in raise_for_execution_errors\n"}
+,{"stream_name":"stderr","time":17593.922920301,"data":"    raise error\n"}
+,{"stream_name":"stderr","time":17593.922925436,"data":"papermill.exceptions.PapermillExecutionError: \n"}
+,{"stream_name":"stderr","time":17593.922929905,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":17593.922934655,"data":"Exception encountered at \"In [8]\":\n"}
+,{"stream_name":"stderr","time":17593.922938854,"data":"---------------------------------------------------------------------------\n"}
+,{"stream_name":"stderr","time":17593.922942887,"data":"AssertionError                            Traceback (most recent call last)\n"}
+,{"stream_name":"stderr","time":17593.922946824,"data":"/tmp/ipykernel_23/2555241308.py in \u003ccell line: 0\u003e()\n"}
+,{"stream_name":"stderr","time":17593.922950959,"data":"      5 RUN_LOG[\"checks\"] = chk\n"}
+,{"stream_name":"stderr","time":17593.922954944,"data":"      6 json.dump(R.jsonable(RUN_LOG), open(OUT / \"run_log.json\", \"w\"), indent=1)\n"}
+,{"stream_name":"stderr","time":17593.92295936,"data":"----\u003e 7 assert all(c[\"passed\"] for c in chk), \"a check failed\"\n"}
+,{"stream_name":"stderr","time":17593.922969683,"data":"      8 print(\"ALL CHECKS PASSED\")\n"}
+,{"stream_name":"stderr","time":17593.922972678,"data":"\n"}
+,{"stream_name":"stderr","time":17593.922975183,"data":"AssertionError: a check failed\n"}
+,{"stream_name":"stderr","time":17593.922977753,"data":"\n"}
+,{"stream_name":"stderr","time":17596.562488274,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":17596.562539285,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":17596.799964279,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":17596.799993701,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":17597.805806504,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":17597.903401793,"data":"[NbConvertApp] Writing 45399 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":17600.713172875,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":17601.464735572,"data":"[NbConvertApp] Writing 424433 bytes to __results__.html\n"}
+]

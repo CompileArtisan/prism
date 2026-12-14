@@ -1,6 +1,6 @@
 # GNN v4b on RadioMapSeer: `rgnn_unet` vs the CNN refiner at equal training steps (exploratory dev plan, written before the run)
 
-Status: **exploratory**, val maps only. Written 2026-12-14, before the run. Follows GNN v4 (`PLAN_gnn4_DEV.md` section 7): `cnn_refine_xl` trained for 26 400 steps (`cnn_refine_xl_long`, 89 min, the same training time as `rgnn_unet`) beat `rgnn_unet` (8 000 steps) by 15.8-22.8% at random labels. Both models were under-trained at 8 000 steps; GNN v4 gave only the CNN more steps. This round gives `rgnn_unet` the same 26 400 steps.
+Status: **exploratory**, val maps only. Written 2026-12-14, before the run. **Run done 2026-12-14 (section 6): pre-declared question (random labels) FAILS; secondary lead: under `cluster` and `route` layouts `rgnn_unet_long` beats `cnn_refine_xl_long` by 3.1-4.9% at all densities.** Follows GNN v4 (`PLAN_gnn4_DEV.md` section 7): `cnn_refine_xl` trained for 26 400 steps (`cnn_refine_xl_long`, 89 min, the same training time as `rgnn_unet`) beat `rgnn_unet` (8 000 steps) by 15.8-22.8% at random labels. Both models were under-trained at 8 000 steps; GNN v4 gave only the CNN more steps. This round gives `rgnn_unet` the same 26 400 steps.
 
 Code: `rmbench_gnn4b.py` (imports `rmbench_rms`, `rmbench_gnn2`, `rmbench_gnn3`, `rmbench_gnn4` unchanged), smoke test `smoke_gnn4b.py` (passes), notebook generator `make_gnn4b_dev.py`, Kaggle `compileartisan/rmbench-gnn4b-dev`. Weights: the private dataset `compileartisan/prism-gnn4-weights` (GNN v3 files as before, plus `cnn_refine_xl_long_s0.pt` from the GNN v4 run, sha256 in `results_gnn4/cnn_refine_xl_long_s0.sha256`).
 
@@ -50,3 +50,33 @@ Diagnostic, fixed here before it is run (version 2 of the same notebook; the tra
 - run the check for `rgnn_unet_long` under all 4 layouts with shift 0 (the same prediction twice: noise floor), 50 dB (as before) and 500 dB;
 - **leak** if the 500 dB change exceeds 1e-3 dB, or exceeds 4x the 50 dB change (a leak scales about 10x); otherwise the change is numerical noise, and the run continues to the evaluation exactly as in sections 2-3;
 - the result is reported either way, with the wording "gate failed as written (1.22e-4 > 1e-4 dB); diagnosed as float32 rounding by the rule above".
+
+## 6. Results (version 2, 2026-12-14 17:19-17:49 UTC, Tesla T4; trained weights from version 1)
+
+**Diagnostic: no leak.** Max change under all 4 layouts: shift 0 dB (the same prediction twice) 1.37e-4, shift 50 dB 1.45e-4, shift 500 dB 1.83e-4 (rule: leak if > 1e-3 or > 4x the 50 dB value). The change does not grow with the shift and is already there with no shift at all, so it is run-to-run GPU float noise. Per section 5: the gate failed as written (1.22e-4 > 1e-4 dB); diagnosed as float32 rounding by the rule above. Reproducibility: the `rgnn_unet`, `cnn_refine_xl` and `cnn_refine_xl_long` RMSE tables match GNN v4 within 1.2e-8 dB.
+
+`rgnn_unet_long`: 26 400 steps in 16 725 s (4.6 h; `cnn_refine_xl_long` 1.5 h), best checkpoint val RMSE 0.964 dB (`cnn_refine_xl_long` 0.952).
+
+RMSE (dB), 88 val maps x 2 draws, 0.5% / 2% / 5% labels:
+
+| Layout | `cnn_refine_xl` | `cnn_refine_xl_long` | `rgnn_unet` | `rgnn_unet_long` |
+|---|---|---|---|---|
+| random | 1.407 / 1.064 / 0.926 | **1.102 / 0.852** / 0.772 | 1.357 / 1.030 / 0.897 | 1.143 / 0.879 / **0.773** |
+| cluster | 7.187 / 5.271 / 4.400 | 7.015 / 5.084 / 4.232 | 7.088 / 5.204 / 4.360 | **6.708 / 4.824 / 3.979** |
+| route | 7.070 / 4.728 / 3.416 | 6.891 / 4.510 / 3.179 | 6.991 / 4.665 / 3.361 | **6.631 / 4.279 / 3.012** |
+| hole | 2.439 / 2.273 / 2.303 | 2.050 / 1.885 / 1.912 | 2.374 / 2.212 / 2.272 | **1.897 / 1.814 / 1.839** |
+
+`rgnn_unet_long` vs `cnn_refine_xl_long` (gain %, bootstrap 95% CI, p_holm, share of maps where the graph model is better):
+
+| Layout | 0.5% | 2% | 5% | Rule |
+|---|---|---|---|---|
+| **random (pre-declared)** | -3.1 [-4.3, -2.0], p < 0.001, 24% | -2.6 [-3.5, -1.6], p < 0.001, 22% | +0.3 [-0.7, +1.3], p 0.60, 51% | **fail** (worse at 2 of 3) |
+| cluster (secondary) | +3.6 [+2.1, +5.1], p < 0.001, 73% | +4.6 [+3.3, +5.9], p < 0.001, 77% | +4.9 [+3.0, +6.6], p < 0.001, 76% | pass (3 of 3) |
+| route (secondary) | +3.1 [+1.7, +4.5], p < 0.001, 76% | +3.5 [+1.4, +5.6], p 0.002, 76% | +4.0 [+2.2, +5.7], p < 0.001, 68% | pass (3 of 3) |
+| hole (secondary) | +6.2 [+2.6, +9.7], p 0.003, 60% | +1.0 [-2.8, +4.8], p 0.74, 47% | +1.7 [-1.9, +5.3], p 0.74, 53% | fail (win at 1 of 3) |
+
+Context: longer training helps both models a lot (`rgnn_unet_long` vs `rgnn_unet` +13.8-15.9% random, +5-11% cluster/route, +17-20% hole; `cnn_refine_xl_long` vs `cnn_refine_xl` +16-21% random, +3-8% cluster/route).
+
+**Decision: the pre-declared question fails.** At random labels and equal training steps, `rgnn_unet_long` is 2.6-3.1% worse than `cnn_refine_xl_long` at 0.5% and 2% labels and equal at 5%. Per section 3, the GNN v3 graph-head advantage at random labels is reported as an artefact of under-training.
+
+**Secondary (no claim on its own): under clustered labels the graph head wins.** With `cluster` and `route` layouts (labels at a few sites or along drive routes; models trained with random labels only), `rgnn_unet_long` beats `cnn_refine_xl_long` by 3.1-4.9% at all six layout-density cells (CI lower bounds 1.4-3.3%, better on 68-77% of maps). This matches the reason for testing clustered layouts (attention to labels at any distance), but it showed only once both models were trained longer (at 8 000 steps the effect was 0.8-1.4%, and GNN v4 did not see it). It is a dev-round lead: one seed, val maps, found as a secondary result. It needs a frozen confirmatory round (test maps, new transmitters, 3 seeds of both long arms). Its claim would be "at equal training steps": `rgnn_unet_long` takes 3.1x the training time and about 2.4x the inference time.

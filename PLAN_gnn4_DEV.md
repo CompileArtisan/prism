@@ -1,6 +1,6 @@
 # GNN v4 on RadioMapSeer: label layouts and a compute-matched control (exploratory dev plan, written before any run)
 
-Status: **exploratory**, val maps only. Follows the GNN v3 confirmatory result (`PLAN_gnn3_CONFIRM.md` section 8): `rgnn_unet` (U-Net refiner + graph head) beat `cnn_refine_l` by 3.8-6.0% and the 1.5x larger `cnn_refine_xl` by 2.3-3.4% on 99 test maps, with labels scattered uniformly at random. Two weaknesses of that claim motivate this round:
+Status: **exploratory**, val maps only. **Run done 2026-12-13: no layout passes; at matched training time a CNN refiner beats `rgnn_unet` by 16-23% (section 7).** Follows the GNN v3 confirmatory result (`PLAN_gnn3_CONFIRM.md` section 8): `rgnn_unet` (U-Net refiner + graph head) beat `cnn_refine_l` by 3.8-6.0% and the 1.5x larger `cnn_refine_xl` by 2.3-3.4% on 99 test maps, with labels scattered uniformly at random. Two weaknesses of that claim motivate this round:
 
 1. **Compute.** `rgnn_unet` trains about 3.3x longer than `cnn_refine_xl` (89 vs 27 min per seed). A CNN refiner given the same training time may close the gap.
 2. **Label layout.** Uniform random labels are the easiest case for a CNN: every pixel has labels within a few pixels. Real measurements are clustered (a few sites, drive-test routes, unmeasured areas). The graph head attends to the nearest labels at any distance with line-of-sight edge features; a U-Net sees a bounded neighbourhood. The graph head may help more when labels are far away.
@@ -64,3 +64,78 @@ Expectation written before the run (for honesty, not a rule): `cnn_refine_xl_lon
 - The GNN v3 weights were selected on the 12 checkpoint maps (random labels), not on any layout.
 - The GNN v3 confirmatory weights will also be used in the confirmatory round; only the maps, transmitters and draws differ (test maps, never-scored transmitters).
 - This round runs on a second Kaggle account (more GPU quota); the code path is the same.
+
+## 7. Results (run 2026-12-13, Kaggle `compileartisan/rmbench-gnn4-dev` version 2, Tesla T4, 17:44-19:44 UTC)
+
+Run log `notes` empty; module sha256 `8fc14f37ef323401` (as committed). `cnn_refine_xl_long` trained the full 26 400 steps in 5 324 s (`rgnn_unet` in GNN v3: 5 323 s for 8 000 steps), so the training time is matched to within a second; best checkpoint val RMSE 0.952 dB (GNN v3: `cnn_refine_xl` 1.159, `rgnn_unet` 1.115). Its checkpoint curve was still falling slowly at the end (0.968 at 20 000 steps, 0.952 at 26 000). Hidden-pixel checks passed under all 4 layouts (max change 6.1e-5 dB `rgnn_unet`, 8.4e-5 dB `cnn_refine_xl_long`). Files: `results_gnn4/` (eval, tables, contrasts, gap, run log, training history, log; the new weights are kept outside git, sha256 in `results_gnn4/cnn_refine_xl_long_s0.sha256`).
+
+RMSE (dB), 88 val maps x 2 draws, 0.5% / 2% / 5% labels:
+
+| Layout | Arm | 0.5% | 2% | 5% |
+|---|---|---|---|---|
+| cluster | `cnn_feat` | 7.508 | 5.600 | 4.715 |
+| cluster | `cnn_refine_l` | 7.190 | 5.280 | 4.412 |
+| cluster | `cnn_refine_xl` | 7.187 | 5.271 | 4.400 |
+| cluster | `cnn_refine_xl_long` | 7.015 | 5.084 | 4.232 |
+| cluster | `rgnn_unet` | 7.088 | 5.204 | 4.360 |
+| cluster | `unet_attn` | 7.114 | 5.201 | 4.351 |
+| hole | `cnn_feat` | 2.725 | 2.570 | 2.575 |
+| hole | `cnn_refine_l` | 2.449 | 2.285 | 2.313 |
+| hole | `cnn_refine_xl` | 2.439 | 2.273 | 2.303 |
+| hole | `cnn_refine_xl_long` | 2.050 | 1.885 | 1.912 |
+| hole | `rgnn_unet` | 2.374 | 2.212 | 2.272 |
+| hole | `unet_attn` | 2.440 | 2.272 | 2.312 |
+| random | `cnn_feat` | 1.646 | 1.367 | 1.275 |
+| random | `cnn_refine_l` | 1.424 | 1.085 | 0.951 |
+| random | `cnn_refine_xl` | 1.407 | 1.064 | 0.926 |
+| random | `cnn_refine_xl_long` | 1.102 | 0.852 | 0.772 |
+| random | `rgnn_unet` | 1.357 | 1.030 | 0.897 |
+| random | `unet_attn` | 1.391 | 1.065 | 0.933 |
+| route | `cnn_feat` | 7.474 | 5.124 | 3.775 |
+| route | `cnn_refine_l` | 7.071 | 4.736 | 3.430 |
+| route | `cnn_refine_xl` | 7.070 | 4.728 | 3.416 |
+| route | `cnn_refine_xl_long` | 6.891 | 4.510 | 3.179 |
+| route | `rgnn_unet` | 6.991 | 4.665 | 3.361 |
+| route | `unet_attn` | 6.989 | 4.707 | 3.417 |
+
+Relative gain of A over B (%, bootstrap 95% CI over maps); p_holm < 0.001 for every row with a CI that excludes 0:
+
+| Layout | Family | Contrast | 0.5% | 2% | 5% |
+|---|---|---|---|---|---|
+| random | primary | `rgnn_unet` vs `cnn_refine_l` | +4.8 [+4.2, +5.4] | +5.3 [+4.6, +5.9] | +5.9 [+5.3, +6.5] |
+| random | primary | `rgnn_unet` vs `cnn_refine_xl` | +3.6 [+3.1, +4.1] | +3.3 [+2.6, +3.8] | +3.2 [+2.7, +3.7] |
+| random | primary | `rgnn_unet` vs `cnn_refine_xl_long` | -22.8 [-24.3, -21.4] | -20.3 [-21.7, -18.9] | -15.8 [-17.0, -14.7] |
+| random | context | `rgnn_unet` vs `unet_attn` | +2.6 [+2.2, +2.9] | +3.5 [+2.9, +4.0] | +4.1 [+3.6, +4.6] |
+| random | context | `cnn_refine_xl_long` vs `cnn_refine_xl` | +21.3 [+20.4, +22.2] | +19.4 [+18.4, +20.3] | +16.3 [+15.5, +17.1] |
+| random | context | `rgnn_unet` vs `cnn_feat` | +18.0 [+17.1, +18.9] | +24.8 [+23.7, +25.9] | +29.7 [+28.4, +30.9] |
+| random | context | `cnn_refine_xl` vs `cnn_feat` | +14.9 [+14.1, +15.8] | +22.3 [+21.2, +23.4] | +27.4 [+26.2, +28.5] |
+| cluster | primary | `rgnn_unet` vs `cnn_refine_l` | +1.5 [+0.9, +2.0] | +1.6 [+1.0, +2.2] | +1.1 [+0.5, +1.7] |
+| cluster | primary | `rgnn_unet` vs `cnn_refine_xl` | +1.4 [+0.8, +1.9] | +1.4 [+0.8, +2.0] | +0.8 [+0.1, +1.4] |
+| cluster | primary | `rgnn_unet` vs `cnn_refine_xl_long` | -1.9 [-2.8, -1.1] | -2.9 [-3.8, -2.1] | -3.8 [-4.8, -3.0] |
+| cluster | context | `rgnn_unet` vs `unet_attn` | +0.3 [-0.2, +0.8] | -0.1 [-0.7, +0.5] | -0.2 [-0.8, +0.3] |
+| cluster | context | `cnn_refine_xl_long` vs `cnn_refine_xl` | +3.2 [+2.7, +3.8] | +4.1 [+3.6, +4.7] | +4.3 [+3.7, +5.0] |
+| cluster | context | `rgnn_unet` vs `cnn_feat` | +6.8 [+5.7, +7.9] | +7.9 [+6.5, +9.3] | +8.4 [+7.1, +9.7] |
+| cluster | context | `cnn_refine_xl` vs `cnn_feat` | +5.4 [+4.4, +6.5] | +6.6 [+5.5, +7.7] | +7.7 [+6.4, +9.0] |
+| route | primary | `rgnn_unet` vs `cnn_refine_l` | +1.4 [+0.8, +2.0] | +1.5 [+1.0, +2.1] | +2.4 [+1.7, +3.1] |
+| route | primary | `rgnn_unet` vs `cnn_refine_xl` | +1.3 [+0.8, +2.0] | +1.2 [+0.7, +1.8] | +1.7 [+1.0, +2.3] |
+| route | primary | `rgnn_unet` vs `cnn_refine_xl_long` | -2.0 [-2.8, -1.2] | -5.0 [-6.3, -3.9] | -7.4 [-8.7, -6.0] |
+| route | context | `rgnn_unet` vs `unet_attn` | +0.0 [-0.5, +0.5] | +0.5 [-0.1, +1.1] | +1.6 [+1.1, +2.1] |
+| route | context | `cnn_refine_xl_long` vs `cnn_refine_xl` | +3.2 [+2.7, +3.7] | +5.8 [+5.0, +6.6] | +8.2 [+7.4, +9.1] |
+| route | context | `rgnn_unet` vs `cnn_feat` | +7.4 [+6.2, +8.7] | +9.7 [+8.5, +11.0] | +12.0 [+10.5, +13.4] |
+| route | context | `cnn_refine_xl` vs `cnn_feat` | +6.2 [+5.3, +7.2] | +8.6 [+7.5, +9.8] | +10.5 [+9.3, +11.8] |
+| hole | primary | `rgnn_unet` vs `cnn_refine_l` | +2.5 [+0.8, +4.1] | +3.0 [+1.9, +4.2] | +1.4 [-0.4, +3.1] |
+| hole | primary | `rgnn_unet` vs `cnn_refine_xl` | +1.9 [-0.0, +3.7] | +2.3 [+1.1, +3.5] | +0.7 [-1.1, +2.3] |
+| hole | primary | `rgnn_unet` vs `cnn_refine_xl_long` | -18.1 [-21.2, -14.9] | -19.6 [-22.4, -16.8] | -21.5 [-24.9, -18.2] |
+| hole | context | `rgnn_unet` vs `unet_attn` | +2.4 [+1.1, +3.6] | +2.3 [+1.3, +3.3] | +1.5 [+0.1, +2.7] |
+| hole | context | `cnn_refine_xl_long` vs `cnn_refine_xl` | +16.2 [+14.9, +17.6] | +17.6 [+16.2, +19.0] | +17.5 [+16.0, +19.1] |
+| hole | context | `rgnn_unet` vs `cnn_feat` | +13.2 [+11.4, +15.0] | +14.7 [+13.3, +16.3] | +12.2 [+10.2, +14.2] |
+| hole | context | `cnn_refine_xl` vs `cnn_feat` | +11.4 [+10.1, +12.7] | +12.6 [+11.2, +14.1] | +11.4 [+9.9, +13.1] |
+
+**Decision: no layout passes.** Against `cnn_refine_xl_long`, `rgnn_unet` is significantly worse at 3 of 3 densities under every layout (-16 to -23% under `random` and `hole`, -2 to -7% under `cluster` and `route`).
+
+- **Q1 (compute): NO.** At matched training time, the plain U-Net refiner beats `rgnn_unet` by 16-23% under random labels, on 99-100% of maps. The GNN v3 confirmatory claim (`rgnn_unet` beats CNN refiners with up to 1.5x its parameters) stands as worded, but its advantage holds only at equal training steps (8 000), not at equal training time: `cnn_refine_xl` was under-trained at 8 000 steps (training it 3.3x longer improves it by 16-21%).
+- **Q2 (layouts): NO.** Against the two 8 000-step CNN refiners, `rgnn_unet`'s gain is *smaller* under clustered layouts than under random labels (gap growth vs `cnn_refine_xl` -1.0 to -2.5 points), the opposite of the expectation in section 4; under `cluster` and `route` the message passing adds nothing measurable over label attention (`rgnn_unet` vs `unet_attn` -0.2 to +0.5%, except +1.6% at 5% `route`).
+- Clustered labels are much harder for every model (RMSE 4-7 dB vs 0.8-1.4 dB random); the learned refiners still beat `cnn_feat` by 5-12% there.
+- The expectation for `cnn_refine_xl_long` (0.5-2% over `cnn_refine_xl`) was badly wrong: +16-21% random, +16-18% hole, +3-8% cluster/route.
+
+What follows from the plan's rules: no confirmatory round is run. The GNN v3 result is reported with "not at equal training compute": a U-Net refiner trained for the same time is much better. Not tested here (open): whether `rgnn_unet` trained for 26 400 steps (about 3.3x its time, roughly 5 GPU h per seed) regains a margin over `cnn_refine_xl_long` at equal steps; models trained with clustered labels.

@@ -1,0 +1,192 @@
+{
+ "started_utc": "2026-12-13 17:44:32",
+ "notes": [],
+ "module_sha256": "8fc14f37ef323401ff14894dfbbd88672b296f68748d7652db2f2206c141f315",
+ "checks": [
+  {
+   "arm": "rgnn_unet",
+   "layouts": [
+    "random",
+    "cluster",
+    "route",
+    "hole"
+   ],
+   "max_abs_change_db": 6.103515625e-05,
+   "passed": true
+  },
+  {
+   "arm": "cnn_refine_xl_long",
+   "layouts": [
+    "random",
+    "cluster",
+    "route",
+    "hole"
+   ],
+   "max_abs_change_db": 8.392333984375e-05,
+   "passed": true
+  }
+ ],
+ "decision": {
+  "cluster": {
+   "pass_": false,
+   "per": {
+    "cnn_refine_l": {
+     "n_win": 0,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      1.48,
+      1.61,
+      1.11
+     ]
+    },
+    "cnn_refine_xl": {
+     "n_win": 0,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      1.4,
+      1.39,
+      0.75
+     ]
+    },
+    "cnn_refine_xl_long": {
+     "n_win": 0,
+     "n_worse": 3,
+     "n_dens": 3,
+     "gains": [
+      -1.95,
+      -2.92,
+      -3.85
+     ]
+    }
+   }
+  },
+  "hole": {
+   "pass_": false,
+   "per": {
+    "cnn_refine_l": {
+     "n_win": 2,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      2.47,
+      3.04,
+      1.37
+     ]
+    },
+    "cnn_refine_xl": {
+     "n_win": 1,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      1.91,
+      2.32,
+      0.71
+     ]
+    },
+    "cnn_refine_xl_long": {
+     "n_win": 0,
+     "n_worse": 3,
+     "n_dens": 3,
+     "gains": [
+      -18.05,
+      -19.55,
+      -21.47
+     ]
+    }
+   }
+  },
+  "random": {
+   "pass_": false,
+   "per": {
+    "cnn_refine_l": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      4.81,
+      5.28,
+      5.91
+     ]
+    },
+    "cnn_refine_xl": {
+     "n_win": 3,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      3.61,
+      3.27,
+      3.23
+     ]
+    },
+    "cnn_refine_xl_long": {
+     "n_win": 0,
+     "n_worse": 3,
+     "n_dens": 3,
+     "gains": [
+      -22.83,
+      -20.28,
+      -15.85
+     ]
+    }
+   }
+  },
+  "route": {
+   "pass_": false,
+   "per": {
+    "cnn_refine_l": {
+     "n_win": 1,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      1.4,
+      1.54,
+      2.36
+     ]
+    },
+    "cnn_refine_xl": {
+     "n_win": 0,
+     "n_worse": 0,
+     "n_dens": 3,
+     "gains": [
+      1.35,
+      1.24,
+      1.7
+     ]
+    },
+    "cnn_refine_xl_long": {
+     "n_win": 0,
+     "n_worse": 3,
+     "n_dens": 3,
+     "gains": [
+      -1.98,
+      -5.05,
+      -7.36
+     ]
+    }
+   }
+  }
+ },
+ "gap": {
+  "0.005": {
+   "cluster": 1.401,
+   "hole": 1.907,
+   "random": 3.609,
+   "route": 1.346
+  },
+  "0.02": {
+   "cluster": 1.392,
+   "hole": 2.317,
+   "random": 3.274,
+   "route": 1.235
+  },
+  "0.05": {
+   "cluster": 0.75,
+   "hole": 0.709,
+   "random": 3.227,
+   "route": 1.698
+  }
+ },
+ "finished_utc": "2026-12-13 19:44:23"
+}

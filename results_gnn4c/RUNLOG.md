@@ -13,4 +13,16 @@ Kept outside `PLAN_gnn4c_CONFIRM.md` because every notebook checks that the plan
 
 As with seed 0 (0.964 vs 0.952), the CNN refiner is slightly better on the checkpoint maps (random labels) at every seed. Full hashes are in `results_gnn4c/run_log_train_{a,b}.json`.
 
-**Scoring:** `rmbench-gnn4c-score` version 1 pushed 2026-12-15 13:20 UTC; result pending.
+**Scoring (`rmbench-gnn4c-score` version 1, 2026-12-15 13:31-14:42 UTC).** All six weight files matched their recorded sha256. All gates passed:
+- hidden-pixel: maximum change 1.7e-4 dB, not growing with the shift;
+- shuffled labels: RMSE 0.93-0.97 rises to 12.1-12.8 dB.
+
+The test maps were then scored: 28 512 rows (the evaluation took 58 min).
+
+Decision by the frozen rule: **POSITIVE**.
+- `cluster` +2.70 / +3.10 / +4.60% (pass, 3 of 3);
+- `route` +2.79 / +3.00 / +5.02% (pass, 3 of 3);
+- secondary `hole` +7.22 / +5.12 / +3.81%;
+- secondary `random` -2.36 / -1.80 / +1.27%.
+
+`python make_gnn4c_confirm.py report` on the downloaded files gives the same decision. Tables: `confirm4c_contrasts.csv`, `confirm4c_contrasts_by_seed.csv`, `confirm4c_rmse_table.csv`, `confirm4c_rmse_by_seed.csv`.

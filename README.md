@@ -23,10 +23,19 @@ The work ran in eight stages plus two partial runs, followed by three explorator
 | **GNN v3 capacity round** (dev 2026-12-10/11; plan frozen, sha256 `a8245198ea844fad`; **confirmatory run done 2026-12-11**) | `rmbench_gnn3_dev.ipynb`, `rmbench_gnn3_confirm.ipynb`, `rmbench_gnn3_ablation.ipynb` (+ `rmbench_gnn3.py`, `PLAN_gnn3_DEV.md`, `PLAN_gnn3_CONFIRM.md`, `make_gnn3_notebook.py`, `make_gnn3_confirm.py`) | Same data; 88 val maps (dev), 99 test maps with transmitters never scored before (confirmatory) | Does a graph model beat a large CNN refiner when the CNN refiner is at least as large? **Dev: a U-Net refiner with a GNN head (`rgnn_unet`) beats CNN refiners with up to 1.5x its parameters; a scaled pure GNN does not.** **Confirmatory (99 test maps, 3 seeds): positive result YES** (+3.8-6.0% vs `cnn_refine_l`, +2.3-3.4% vs `cnn_refine_xl`), and the ablation shows the graph message passing adds beyond label attention |
 | **GNN v4: label layouts + compute-matched CNN control** (exploratory dev, 2026-12-13) | `rmbench_gnn4_dev.ipynb` (+ `rmbench_gnn4.py`, `smoke_gnn4.py`, `PLAN_gnn4_DEV.md`, `make_gnn4_dev.py`) | Same data; 88 val maps, GNN v3 seed-0 weights; random labels and 3 clustered layouts (`cluster`, `route`, `hole`) | Does `rgnn_unet` still win (a) against a CNN refiner trained for the same time and (b) when labels are clustered? **No to both:** `cnn_refine_xl` trained 3.3x longer (same 89 min as `rgnn_unet`) beats `rgnn_unet` by 16-23% at random labels and is better under every layout; `rgnn_unet`'s gain over the 8 000-step CNN refiners shrinks under clustered labels |
 | **GNN v4b: equal training steps** (exploratory dev, 2026-12-14) | `rmbench_gnn4b_dev.ipynb` (+ `rmbench_gnn4b.py`, `smoke_gnn4b.py`, `PLAN_gnn4b_DEV.md`, `make_gnn4b_dev.py`) | Same 88 val maps and label draws as GNN v4 | With both trained for 26 400 steps, does `rgnn_unet_long` beat `cnn_refine_xl_long`? (Equal steps, not equal compute: 3.1x the training time.) **Random labels (pre-declared): no** (-3.1 / -2.6 / +0.3%). **Clustered labels (secondary lead): yes**, +3.1 to +4.9% at all densities under `cluster` and `route` |
-| **GNN v4c: confirmatory run for the clustered-label lead** (plan frozen 2026-12-15; training done, **scoring running**) | `rmbench_gnn4c_train_a.ipynb`, `rmbench_gnn4c_train_b.ipynb`, `rmbench_gnn4c_score.ipynb` (+ `rmbench_gnn4c.py`, `smoke_gnn4c.py`, `PLAN_gnn4c_CONFIRM.md`, `make_gnn4c_confirm.py`) | 99 test maps, 2 never-scored transmitters per map, 3 seeds of both long arms | Under `cluster` and `route` layouts, does `rgnn_unet_long` beat `cnn_refine_xl_long` at equal training steps? Positive iff both layouts pass (Holm over 6 tests). Seeds 1-2 of both arms trained to the full 26 400 steps (2026-12-15); **no test-map result yet** |
+| **GNN v4c: confirmatory run for the clustered-label lead** (plan frozen 2026-12-15, sha256 `f7f228f4b8fee0c4`; **confirmatory run done 2026-12-15: POSITIVE**) | `rmbench_gnn4c_train_a.ipynb`, `rmbench_gnn4c_train_b.ipynb`, `rmbench_gnn4c_score.ipynb` (+ `rmbench_gnn4c.py`, `smoke_gnn4c.py`, `PLAN_gnn4c_CONFIRM.md`, `make_gnn4c_confirm.py`) | 99 test maps, 2 never-scored transmitters per map, 3 seeds of both long arms | Under `cluster` and `route` layouts, does `rgnn_unet_long` beat `cnn_refine_xl_long` at equal training steps? **Yes: `cluster` +2.7 / +3.1 / +4.6%, `route` +2.8 / +3.0 / +5.0%**, all 6 tests won (Holm over 6). Random labels: still worse (-2.4 / -1.8%) |
 | **UJI extension runs** (partial)             | `run_ext.py`                                             | UJIIndoorLoc, 15 / 30 / 60 labels, random and blocked, leave-one-building-out transfer                               | Real indoor cross-layout evidence for the M3 timeline. **Incomplete**: see the UJI section                                                                                                                                |
 
-## Current interpretation (updated 2026-12-14)
+## Current interpretation (updated 2026-12-15)
+
+**Update 2026-12-15 (GNN v4c, confirmatory): POSITIVE. Under clustered labels, the graph head beats the CNN refiner at equal training steps.** On the 99 test maps (2 never-scored transmitters per map, 3 seeds of both models, plan frozen before any run), `rgnn_unet_long` beats `cnn_refine_xl_long` by **+2.7 / +3.1 / +4.6%** under `cluster` and **+2.8 / +3.0 / +5.0%** under `route` (0.5 / 2 / 5% labels; all six CI lower bounds 2.0-4.3%, Holm p < 0.001, better on 77-93% of maps). Both layouts pass, so the frozen result is POSITIVE. Both models were trained on random labels only. Limits of the claim:
+- **Equal steps, not equal compute.** The graph model takes 3.2x the training time and 2.3x the inference time.
+- **Not at random labels.** There the graph model is still 2.4 / 1.8% worse at 0.5 / 2% labels and 1.3% better at 5% (secondary family).
+- **Seed-dependent size.** Seeds 0 and 1 give 3.5-6.5%; seed 2 gives about 0-2% (no significant win at 0.5% and 2% for that seed alone). The pre-registered unit averages the 3 seeds.
+- **Simulated maps only** (RadioMapSeer DPM).
+
+Secondary: under `hole` the graph model also wins, by +7.2 / +5.1 / +3.8%. See [GNN v4c](#gnn-v4c-confirmatory-run-for-the-clustered-label-lead-2026-12-15).
+
 
 **Update 2026-12-14 (GNN v4b, exploratory dev): at equal training steps the graph head loses at random labels but wins under clustered labels.** Both refiners trained for 26 400 steps (`rgnn_unet_long` 4.6 h, `cnn_refine_xl_long` 1.5 h on a T4). Pre-declared question, random labels: `rgnn_unet_long` is **worse** by 3.1 / 2.6% at 0.5% / 2% labels and equal at 5% (0.773 vs 0.772 dB), so the GNN v3 graph-head advantage at random labels was an artefact of under-training. Secondary: when the labels are clustered at a few sites (`cluster`) or along drive-test routes (`route`), `rgnn_unet_long` beats `cnn_refine_xl_long` by 3.6 / 4.6 / 4.9% and 3.1 / 3.5 / 4.0% (all six CIs above 1.4%, better on 68-77% of maps), although both were trained with random labels only. That is where a model that attends to labels at any distance should help, but it is a dev lead (one seed, val maps, secondary result), not a claim; it needs a frozen confirmatory round. The leak gate failed as written by 2e-5 dB; a diagnostic written before scoring showed the same change with no shift at all (GPU float noise). See [GNN v4b](#gnn-v4b-equal-training-steps-dev-2026-12-14).
 
@@ -109,7 +118,9 @@ Use the saved raw outputs to verify every number before quoting it. Some long ta
 
 37. **GNN v4, dev (88 val maps, seed 0; rule written before the run): at matched training time a CNN refiner beats `rgnn_unet` by 16-23%, and clustered label layouts do not help the graph head.** `cnn_refine_xl_long` (3.01 M, 26 400 steps, 89 min like `rgnn_unet`) vs `rgnn_unet`: `rgnn_unet` is worse by 22.8 / 20.3 / 15.8% (random), 1.9-3.8% (`cluster`), 2.0-7.4% (`route`), 18.1-21.5% (`hole`), all p_holm < 0.001. `cnn_refine_xl_long` vs `cnn_refine_xl` +16-21% (random), so the 8 000-step CNN refiners of GNN v3 were under-trained. Against those, `rgnn_unet` still wins at random labels (+3.2-5.9%, reproducing item 36) but only by 0.7-3.0% under clustered layouts. No layout passes; no confirmatory round. Not tested: `rgnn_unet` trained for 26 400 steps. Answered by item 38.
 
-38. **GNN v4b, dev (88 val maps, seed 0; rule written before the run): at equal training steps (26 400) the graph head is worse at random labels but better under clustered labels.** `rgnn_unet_long` vs `cnn_refine_xl_long`: random -3.1 / -2.6 / +0.3% (pre-declared question: fail); `cluster` +3.6 / +4.6 / +4.9%, `route` +3.1 / +3.5 / +4.0% (pass the same rule at all densities; secondary, no claim alone); `hole` +6.2 / +1.0 / +1.7% (win at 1 of 3). Longer training helps `rgnn_unet` by 14-16% at random labels, about as much as the CNN (16-21%). `rgnn_unet_long` takes 3.1x the training time. The leak gate failed by 2e-5 dB; a pre-written diagnostic attributed it to GPU float noise (1.37e-4 dB with no shift). Next: the frozen confirmatory round GNN v4c (`PLAN_gnn4c_CONFIRM.md`, frozen 2026-12-15, running).
+38. **GNN v4b, dev (88 val maps, seed 0; rule written before the run): at equal training steps (26 400) the graph head is worse at random labels but better under clustered labels.** `rgnn_unet_long` vs `cnn_refine_xl_long`: random -3.1 / -2.6 / +0.3% (pre-declared question: fail); `cluster` +3.6 / +4.6 / +4.9%, `route` +3.1 / +3.5 / +4.0% (pass the same rule at all densities; secondary, no claim alone); `hole` +6.2 / +1.0 / +1.7% (win at 1 of 3). Longer training helps `rgnn_unet` by 14-16% at random labels, about as much as the CNN (16-21%). `rgnn_unet_long` takes 3.1x the training time. The leak gate failed by 2e-5 dB; a pre-written diagnostic attributed it to GPU float noise (1.37e-4 dB with no shift). Confirmed by GNN v4c (finding 39).
+
+39. **GNN v4c, confirmatory (99 test maps, 2 never-scored transmitters per map, 3 seeds; plan frozen before any run): POSITIVE. Under clustered labels the graph head beats the CNN refiner at equal training steps.** `rgnn_unet_long` vs `cnn_refine_xl_long`: `cluster` +2.7 / +3.1 / +4.6%, `route` +2.8 / +3.0 / +5.0% (CI lower bounds 2.0-4.3%, Holm p < 0.001 at all 6 tests). Secondary: `hole` +7.2 / +5.1 / +3.8% (win at 3 of 3); random labels -2.4 / -1.8 / +1.3% (worse at 2 of 3, as in GNN v4b). Margins are 10-33% smaller than in the dev round at 0.5% and 2% labels and about the same at 5%. Seed 2 alone gives only about 0-2%. All gates passed: leak check 0/50/500 dB at most 1.7e-4 dB, not growing with the shift; shuffled labels raise RMSE from 0.93-0.97 to 12.1-12.8 dB. Equal steps is not equal compute (3.2x training time, 2.3x inference time).
 
 Absolute differences are small compared with the noise of the targets, so always read percentages next to dB values. See [Limitations](#limitations).
 
@@ -155,8 +166,8 @@ Absolute differences are small compared with the noise of the targets, so always
 | A whole-map GNN with label attention closes the gap to the CNN on RadioMapSeer (`rgnn_full`) | **Yes, non-inferior (confirmatory secondary, 99 test maps, 3 seeds):** -3.2 / -0.4 / +2.7% vs `cnn_feat` with 1% of its parameters; +32-33% vs `rgnn_xmap`. Not better than the CNN (a win at 1 of 3 densities) |
 | A graph head (label attention + message passing) on a CNN refiner beats CNN refiners with up to 1.5x its parameters (`rgnn_unet`) | **Yes (confirmatory, 99 test maps, 3 seeds, frozen plan `a8245198ea844fad`).** +3.8-6.0% vs `cnn_refine_l`, +2.3-3.4% vs `cnn_refine_xl`; simulated DPM maps; costs 3.3x the training time. **At equal training steps only** (GNN v4, item 37) |
 | A graph-head refiner beats a CNN refiner trained for the same time | **No (GNN v4 dev, 88 val maps, seed 0):** `cnn_refine_xl` trained 3.3x longer beats `rgnn_unet` by 16-23% (random labels) and under every clustered layout |
-| A graph head helps more when labels are clustered (sites, routes, unmeasured areas) | **Not at 8 000 steps (GNN v4 dev):** gain over the CNN refiners shrinks from 3.2-5.9% to 0.7-3.0%. **Lead at 26 400 steps (GNN v4b dev, secondary, unconfirmed):** `rgnn_unet_long` beats `cnn_refine_xl_long` by 3.1-4.9% under `cluster` and `route`, while losing by up to 3.1% at random labels |
-| A graph-head refiner beats the CNN refiner when both are trained to the same number of steps (random labels) | **No (GNN v4b dev, pre-declared):** -3.1 / -2.6 / +0.3% |
+| A graph head helps more when labels are clustered (sites, routes, unmeasured areas) | **Yes at equal training steps (GNN v4c confirmatory, 99 test maps, 3 seeds, frozen plan `f7f228f4b8fee0c4`):** `rgnn_unet_long` vs `cnn_refine_xl_long` `cluster` +2.7 / +3.1 / +4.6%, `route` +2.8 / +3.0 / +5.0% (POSITIVE); `hole` +7.2 / +5.1 / +3.8% (secondary), while it is worse at random labels (-2.4 / -1.8 / +1.3%). Not at 8 000 steps (GNN v4 dev). Not at equal compute (3.2x training time) |
+| A graph-head refiner beats the CNN refiner when both are trained to the same number of steps (random labels) | **No (GNN v4b dev, pre-declared):** -3.1 / -2.6 / +0.3%; **replicated on test maps (GNN v4c secondary, 3 seeds):** -2.4 / -1.8 / +1.3% |
 | Graph message passing adds beyond label attention alone | **Yes (confirmatory ablation):** `rgnn_unet` vs `unet_attn` +2.4 / +3.2 / +4.0% |
 | A pure GNN refiner scales to beat large CNN refiners (`rgnn_cnn_l`) | **No (dev):** 2-15% worse than both CNN refiners at 557 k parameters |
 | A GNN refiner improves the CNN beyond a training-free and learned CNN controls (`rgnn_cnn`) | **No (confirmatory, 99 test maps, 3 seeds).** Beats `cnn_feat` (+11-17%), `cnn_idw` and the same-size `cnn_refine` (+3.6-4.3%), but a 1.9 M-parameter CNN refiner beats it by 5-15% |
@@ -223,6 +234,7 @@ Absolute differences are small compared with the noise of the targets, so always
 | `results_gnn3/`, `results_gnn3_confirm/` | GNN v3 dev outputs; confirmatory frozen record, eval files of both stages, merged contrasts (`confirm_all_contrasts.csv`) and `decision.json` |
 | `results_gnn4/` | GNN v4 dev outputs: `dev4_eval.jsonl` (per map, layout, density, draw, arm), `dev4_rmse_table.csv`, `dev4_contrasts.csv`, `dev4_gap.csv`, `dev4_secondary.csv`, run log, training history, Kaggle log, `weights_sha256.txt` (GNN v3 weights used), `cnn_refine_xl_long_s0.sha256` (new weights, kept outside git) |
 | `results_gnn4b/` | GNN v4b dev outputs: version 1 (training: `models_info.csv`, `train_hist.json`, `run_log_v1.json`, log) and version 2 (diagnostic + scoring: `dev4b_eval.jsonl`, `dev4b_rmse_table.csv`, `dev4b_contrasts.csv`, `dev4b_secondary.csv`, `run_log.json`, log); `rgnn_unet_long_s0.sha256` (weights kept outside git) |
+| `results_gnn4c/` | GNN v4c confirmatory: frozen record `prereg_gnn4c.json` (+ `.sha256`); training stages (`run_log_train_{a,b}.json` with weight sha256, `models_info_train_{a,b}.csv`, `train_hist_train_{a,b}.json`, logs); scoring stage (`confirm4c_eval.jsonl`, `confirm4c_rmse_table.csv`, `confirm4c_rmse_by_seed.csv`, `confirm4c_contrasts.csv`, `confirm4c_contrasts_by_seed.csv`, `confirm4c_secondary.csv`, `run_log_score.json` with gates and decision, log); `RUNLOG.md` |
 | `results_gnn2/` | GNN v2 dev outputs: `dev_eval.jsonl`, `dev_contrasts.csv`, `dev_rmse_table.csv`, `dev_secondary.csv`, `models_info.csv`, `train_hist.json`, `run_log.json`, `kaggle_run.log`, weights of the three new arms |
 | `diagnose_scene.py`, `diagnose_raster.py` | Geometry-only diagnostics that justified the true-face rasterisation and the 2 m roof cut (bounding-box share inside buildings; horizontal-face heights; ray-tracer settings). Write `scene_check_<slug>.png` and `raster_check_<slug>.png` |
 
@@ -1388,7 +1400,7 @@ Gain %, bootstrap 95% CI over maps; all p_holm < 0.001.
 **Decision: primary POSITIVE** (wins against both CNN refiners at 3 of 3 densities, never worse), **ablation: message passing adds** (wins against `unet_attn` at 3 of 3). Frozen wording: *a graph head (label attention plus message passing) on a CNN refiner beats CNN refiners with up to 1.5x its parameters; the message passing contributes beyond label attention alone.*
 
 **How to read it.**
-- **Qualified by GNN v4 / v4b (dev):** the CNN refiners here were under-trained at 8 000 steps. Trained for the same time (GNN v4) or the same steps (GNN v4b), a CNN refiner matches or beats `rgnn_unet` at random labels; the graph head keeps a 3-5% lead only under clustered labels (GNN v4b, unconfirmed).
+- **Qualified by GNN v4 / v4b (dev):** the CNN refiners here were under-trained at 8 000 steps. Trained for the same time (GNN v4) or the same steps (GNN v4b), a CNN refiner matches or beats `rgnn_unet` at random labels; the graph head keeps a lead only under clustered labels (3-5%, GNN v4b dev; confirmed on the test maps by GNN v4c: +2.7 to +5.0%).
 - This is the first pre-registered result in this repository where a GNN component beats the strongest CNN baseline tested, on held-out maps with new transmitters. It is a GNN-*component* result: the best model is a U-Net with a graph head, not a pure GNN (a pure GNN refiner scaled to 557 k parameters was 2-15% worse than the U-Net refiners in dev).
 - The margin over `cnn_refine_xl` is 2.3-3.4%, and about a third smaller than in dev; every seed is positive (1.1-4.2%).
 - Label attention alone (`unet_attn`) gives about half the gain over `cnn_refine_l` (+1.4-2.1%); the graph message passing gives the rest (+2.4-4.0% over `unet_attn`).
@@ -1436,8 +1448,67 @@ RMSE at random labels: `rgnn_unet_long` 1.143 / 0.879 / 0.773 dB, `cnn_refine_xl
 
 **How to read it.**
 - At random labels, the GNN v3 graph-head advantage was an artefact of under-training: trained for the same number of steps, the CNN refiner is as good or better (and 3.1x cheaper to train).
-- Under clustered labels (a few measurement sites, or drive-test routes), the graph head wins by 3-5% once both models are trained properly, without being trained on clustered labels. This is the setting the graph head was designed for (attention to labels at any distance with line-of-sight edges). It is a secondary dev result: one seed, val maps, chosen as a layout family before the run but not as the primary question. It needs a frozen confirmatory round before it is a claim: GNN v4c (`PLAN_gnn4c_CONFIRM.md`, frozen and pushed 2026-12-15; 99 test maps, 2 never-scored transmitters per map, 3 seeds; positive iff both `cluster` and `route` pass, Holm over 6 tests; run log `results_gnn4c/RUNLOG.md`; training of seeds 1-2 done 2026-12-15, all four models reached 26 400 steps; scoring running, no test-map result yet).
+- Under clustered labels (a few measurement sites, or drive-test routes), the graph head wins by 3-5% once both models are trained properly, without being trained on clustered labels. This is the setting the graph head was designed for (attention to labels at any distance with line-of-sight edges). It is a secondary dev result: one seed, val maps, chosen as a layout family before the run but not as the primary question. It needs a frozen confirmatory round before it is a claim: GNN v4c (`PLAN_gnn4c_CONFIRM.md`, frozen and pushed 2026-12-15; 99 test maps, 2 never-scored transmitters per map, 3 seeds; positive iff both `cluster` and `route` pass, Holm over 6 tests). **Confirmed: POSITIVE** (section below).
 - Equal steps is not equal compute: `rgnn_unet_long` takes 3.1x the training time and about 2.4x the inference time. A CNN trained 3.1x longer still (about 82 000 steps) was not tested; `cnn_refine_xl_long`'s checkpoint curve was nearly flat at the end (0.956 at 22 000 steps, 0.952 at 26 400).
+
+### GNN v4c: confirmatory run for the clustered-label lead (2026-12-15)
+
+Confirmatory. Plan `PLAN_gnn4c_CONFIRM.md`, frozen as `results_gnn4c/prereg_gnn4c.json` (record sha256 `f7f228f4b8fee0c4`) and pushed to `main` before any run; every notebook checked the record, plan and module hashes. Run log: `results_gnn4c/RUNLOG.md`.
+
+**Setup.**
+- Arms: `rgnn_unet_long` and `cnn_refine_xl_long`, 26 400 steps each, seeds 0-2. Seed 0 comes from the dev rounds; seeds 1-2 were trained here. All six models reached the full 26 400 steps.
+- Test data: 99 test maps x 2 transmitters per map that no earlier analysis had scored (role `gnn4test`) x 4 layouts x 3 densities x 2 label draws, giving 28 512 scored maps.
+- Statistics: unit = map; Holm over the 6 primary tests together.
+- Runs: Kaggle `compileartisan`, Tesla T4. Training was two notebooks in parallel (6.3-6.7 h each); scoring took 71 min.
+
+**Gates (12 checkpoint maps, before any test map): all passed.**
+- Hidden-pixel check under all 4 layouts, 0 / 50 / 500 dB shifts: the maximum change was 1.7e-4 dB for `rgnn_unet_long` and 1.0e-4 dB for `cnn_refine_xl_long`. It does not grow with the shift, so it is GPU float noise.
+- Shuffled label values raise checkpoint-map RMSE from 0.93-0.97 dB to 12.1-12.8 dB for every model and seed.
+- All six weight files matched their recorded sha256.
+
+**Primary result (`rgnn_unet_long` vs `cnn_refine_xl_long`, gain %, 95% CI, share of maps where the graph model is better; Holm p < 0.001 at all 6):**
+
+| Layout | 0.5% | 2% | 5% | Rule |
+|---|---|---|---|---|
+| **cluster** | +2.7 [+2.1, +3.3], 88% | +3.1 [+2.4, +3.7], 87% | +4.6 [+3.9, +5.3], 87% | **pass** (3 of 3) |
+| **route** | +2.8 [+2.1, +3.4], 82% | +3.0 [+2.2, +3.8], 77% | +5.0 [+4.3, +5.8], 93% | **pass** (3 of 3) |
+
+**Decision: POSITIVE** (both layouts pass).
+
+Secondary family (descriptive, Holm within the family):
+
+| Layout | 0.5% | 2% | 5% |
+|---|---|---|---|
+| random | -2.4 [-3.1, -1.6] worse | -1.8 [-2.4, -1.2] worse | +1.3 [+0.7, +1.8] (below the 2% bar) |
+| hole | +7.2 [+5.3, +9.2] | +5.1 [+2.9, +7.3] | +3.8 [+1.1, +6.4] |
+
+RMSE (dB, mean over 3 seeds), `rgnn_unet_long` vs `cnn_refine_xl_long`:
+- `cluster`: 7.715 / 6.346 / 4.527 vs 7.940 / 6.568 / 4.756.
+- `route`: 7.421 / 5.140 / 3.540 vs 7.635 / 5.321 / 3.730.
+- `random`: 1.180 / 0.896 / 0.782 vs 1.150 / 0.878 / 0.790.
+- `hole`: 2.110 / 1.985 / 1.906 vs 2.298 / 2.123 / 2.022.
+
+Per seed (descriptive; gain % under `cluster` / `route` at 0.5 / 2 / 5%):
+
+| Seed | `cluster` | `route` |
+|---|---|---|
+| 0 | +3.5 / +3.9 / +5.9 | +4.0 / +4.2 / +6.5 |
+| 1 | +3.6 / +4.1 / +5.6 | +3.8 / +4.3 / +6.2 |
+| 2 | +0.8 / +1.1 / +2.1 | +0.4 / -0.0 / +1.5 |
+
+At seed 2, the CNN refiner transfers unusually well to clustered labels (`route` 7.35 dB at 0.5%, against 8.17 at seed 1). The graph model's lead shrinks to 0-2% and is not significant at 0.5% and 2% for that seed alone.
+
+**How to read it.**
+- The claim that holds: under clustered labels (a few measurement sites, or drive-test routes), a U-Net refiner with a graph head is 2.7-5.0% more accurate than a 1.5x larger U-Net refiner when both are trained for the same 26 400 steps on random labels. This is the first confirmatory GNN result in this project that survives a CNN control trained just as long.
+- Dev-to-test shrinkage: 3.6 / 4.6 / 4.9% fell to 2.7 / 3.1 / 4.6% (`cluster`), and 3.1 / 3.5 / 4.0% to 2.8 / 3.0 / 5.0% (`route`). This is within the expectation written in the plan.
+- What it does not say:
+  - that the graph model is the better use of compute: it takes 3.2x the training time and 2.3x the inference time, and a CNN trained 3.2x longer was not tested;
+  - anything about random labels, where it is still slightly worse;
+  - anything about models trained on clustered labels;
+  - anything about measured data.
+- The effect size depends on the training seed (0-2% at seed 2, 3.5-6.5% at seeds 0-1). The averaged result is significant, but a single trained model may show a much smaller gain.
+
+**Test-map ledger after GNN v4c.** The 99 test maps have been scored four times (study, GNN v2, GNN v3, GNN v4c), each time with different transmitters; 70 transmitters per map remain never scored.
 
 ### UJI cross-layout runs (partial; descriptive only)
 
@@ -1484,6 +1555,7 @@ Only part of this layer was available when this README was updated, and **none o
 - **No real-data evidence for cross-layout learning of side-information structure.** All positive transfer results are simulated; on real Wi-Fi, pre-training helped only at 5 labels (rounds 1 and 3).
 - **RadioMapSeer study.** (i) The data are **simulated** (DPM, 5.9 GHz, fixed building height 25 m, Tx/Rx at 1.5 m) and labels are placed uniformly at random, so the positive GNN result says nothing about measured data or blocked/clustered measurement layouts. (ii) The 99 test maps are the units; they come from several cities but no per-map city label is available here, so the city-cluster bootstrap was skipped and the CIs assume independent maps (they may be too narrow); the dataset papers name the six cities but do not publish a per-map assignment, so it would have to be requested from the authors. (iii) Tuning used 1 500 steps per trial and 30 random configurations per learned arm, on the same val maps used for checkpoint selection, while the final run trains 8 000 steps; the 1 500-step ranking was misleading for `gnn_kim` (item 29). Single 1 500-step runs are noisy (about 0.4 dB for `cnn_feat`). (iv) The GNNs have 14 000-52 000 parameters and the CNNs 10.9 million, so the GNN-vs-CNN gap confounds architecture and capacity; the families `deep` and `deep_feat` compare as-built arms at equal tuning effort, not best-possible arms. (v) The best classical settings sit at the edge of their grids (notably K = 8), so `rk_side` may be under-tuned; the primary contrast is against that tuned baseline. (vi) The CNN arms were first run with a final-ReLU defect (item 23), found after seeing the dev results and fixed before the freeze; the `cnn_feat` arm was added after the first dev check (decision B). (vii) 2% of sampled transmitter pixels fall inside a building, and the pixel-to-dB mapping is unverified (relative gains do not depend on it). (viii) Only the blocked-region sensitivity analysis was run (item 32); IRT2 transfer and the scale check were not. The confirmatory CNN weights were lost, so every CNN sensitivity result uses retrained models and is post hoc. (ix) The effect over `rk_side` is 0.26-0.30 dB (9.6-12.0%), which is statistically clear and modest in absolute terms.
 - **GNN v4 / v4b (RadioMapSeer).** One seed, val maps (scored by earlier dev rounds; new label draws), one transmitter per map; every model trained with random labels only, so the clustered-layout results measure transfer to a new label layout, not models trained for it; the clustered-layout lead of GNN v4b is a secondary result and is unconfirmed until its confirmatory round; equal steps is not equal compute (3.1x the training time).
+- **GNN v4c (RadioMapSeer, confirmatory).** The positive result is at equal training steps, not equal compute (3.2x training, 2.3x inference time). It is on simulated DPM maps, with models trained on random labels and scored on clustered layouts. Its size varies by seed (seed 2: 0-2%). The claim was chosen after a dev round, as a secondary lead; this is disclosed in the plan. The test maps have now been scored four times (new transmitters each time).
 - **Exploratory outputs.** `run_ext.py` runs and the trend-repair table are exploratory. Only contrasts frozen in a pre-registration file are labelled confirmatory.
 
 ## Reproducibility

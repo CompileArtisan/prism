@@ -1,0 +1,10 @@
+{
+ "stage": "train_a",
+ "started_utc": "2026-12-15 04:47:00",
+ "notes": [],
+ "weights_sha256": {
+  "rgnn_unet_long_s1.pt": "ba2952ce3646ed75598d1de66712c07ea27561a88a0e847ff4bda1a9a62dc64e",
+  "cnn_refine_xl_long_s1.pt": "c894251998b256bfa288f092998cdc8872172ada772864040cd278beb3abee05"
+ },
+ "finished_utc": "2026-12-15 11:10:16"
+}

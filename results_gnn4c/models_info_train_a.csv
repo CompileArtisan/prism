@@ -1,0 +1,3 @@
+arm,seed,hp,steps_done,steps,params,train_sec,best_ckpt_val_rmse,base_ckpt_val_rmse
+rgnn_unet_long,1,"{'batch': 2, 'coarse_r2': 8.0, 'depth': 4, 'fine_r2': 4.5, 'heads': 4, 'k_lab': 8, 'lr': 0.0005, 'n_coarse': 4, 'n_local': 2, 'pool': 8, 'seg_samples': 32, 'ubase': 32, 'wd': 1e-05, 'width': 64}",26400,26400,2041634,17163.52178502083,0.954228362612031,1.703419167074717
+cnn_refine_xl_long,1,"{'base': 40, 'batch': 2, 'depth': 4, 'k_lab': 8, 'lr': 0.0005, 'wd': 1e-05}",26400,26400,3014361,5212.293243169785,0.9403130171294146,1.7034191692306562

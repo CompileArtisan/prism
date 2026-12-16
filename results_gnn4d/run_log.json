@@ -1,0 +1,104 @@
+{
+ "started_utc": "2026-12-15 18:41:06",
+ "notes": [],
+ "module_sha256": "8fc14f37ef323401ff14894dfbbd88672b296f68748d7652db2f2206c141f315",
+ "module4b_sha256": "20b7c191c6041862ebd6a63d5630e9defd4a42407c55bd3d7931233fc9510104",
+ "module4d_sha256": "b8bd716299670da9c1cc64bbcec833d3cb9e366746b70604dcd596c7323bb550",
+ "plan_sha256": "112491d88877c8ed1dac37db36ad2901b2a5d10c8e5cd5f23c363ea86058d221",
+ "weights_sha256": {
+  "cnn_refine_xl_xlong_s0.pt": "1d2acca3c92c92e6f5daf2653817ef2958aff11e70aedea4f563c55631359c40"
+ },
+ "checks": [
+  {
+   "arm": "rgnn_unet_long",
+   "c0": 0.00011444091796875,
+   "c50": 0.0001068115234375,
+   "c500": 9.918212890625e-05,
+   "passed": true,
+   "gate": "hidden_pixel"
+  },
+  {
+   "arm": "rgnn_unet_long",
+   "rmse_real": 0.9619593743062471,
+   "rmse_shuffled": 12.19986291320692,
+   "passed": true,
+   "gate": "shuffled_labels"
+  },
+  {
+   "arm": "cnn_refine_xl_long",
+   "c0": 7.62939453125e-05,
+   "c50": 6.103515625e-05,
+   "c500": 8.392333984375e-05,
+   "passed": true,
+   "gate": "hidden_pixel"
+  },
+  {
+   "arm": "cnn_refine_xl_long",
+   "rmse_real": 0.9322949425571346,
+   "rmse_shuffled": 12.152551501738186,
+   "passed": true,
+   "gate": "shuffled_labels"
+  },
+  {
+   "arm": "cnn_refine_xl_xlong",
+   "c0": 0.0001220703125,
+   "c50": 0.000152587890625,
+   "c500": 0.000152587890625,
+   "passed": true,
+   "gate": "hidden_pixel"
+  },
+  {
+   "arm": "cnn_refine_xl_xlong",
+   "rmse_real": 0.8195664408883784,
+   "rmse_shuffled": 12.335075317749764,
+   "passed": true,
+   "gate": "shuffled_labels"
+  }
+ ],
+ "decision": {
+  "overall": "EQUAL_STEPS_ONLY",
+  "per_layout": {
+   "cluster": {
+    "verdict": "NEITHER",
+    "n_win": 0,
+    "n_worse": 0,
+    "gains": [
+     0.55,
+     -0.6,
+     -1.95
+    ]
+   },
+   "hole": {
+    "verdict": "CNN_WINS",
+    "n_win": 0,
+    "n_worse": 3,
+    "gains": [
+     -10.98,
+     -19.99,
+     -18.29
+    ]
+   },
+   "random": {
+    "verdict": "CNN_WINS",
+    "n_win": 0,
+    "n_worse": 3,
+    "gains": [
+     -19.65,
+     -16.23,
+     -11.72
+    ]
+   },
+   "route": {
+    "verdict": "CNN_WINS",
+    "n_win": 0,
+    "n_worse": 2,
+    "gains": [
+     -0.17,
+     -3.9,
+     -9.67
+    ]
+   }
+  }
+ },
+ "finished_utc": "2026-12-16 00:06:23"
+}

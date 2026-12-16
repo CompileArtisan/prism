@@ -1,0 +1,2 @@
+arm,seed,hp,steps_done,steps,params,train_sec,best_ckpt_val_rmse,base_ckpt_val_rmse
+cnn_refine_xl_xlong,0,"{'base': 40, 'depth': 4, 'lr': 0.0005, 'wd': 1e-05, 'batch': 2, 'k_lab': 8}",85800,85800,3014361,17824.570654392242,0.8371696674226028,1.4679247299823812
